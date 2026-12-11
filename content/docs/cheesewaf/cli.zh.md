@@ -210,11 +210,10 @@ cheesewaf cluster monitor-node --controller "$CHEESEWAF_CLUSTER_CONTROLLER" --in
 
 `cluster monitor-node` 通常向 HTTPS `:9444` 集群互联端点发送心跳，并使用本地配置的集群 CA/证书/私钥。回退使用的环境变量是 `CHEESEWAF_CLUSTER_CONTROLLER`；自定义 `--controller` 也必须是 HTTPS 互联地址。`--insecure-skip-verify` 仅限隔离实验室使用。
 
-{{% pageinfo color="info" %}}
-- `cheesewaf user` 拥有命令别名 `cheesewaf users`，用法完全一致。
-- `cheesewaf healthcheck` 为服务探针隐藏命令（常用于容器健康检查探针），不展示在 `--help` 列表中。
-- 交互式终端 TUI 面板主命令为 `cheesewaf cli`，同时支持别名 `cheesewaf panel`。
-{{% /pageinfo %}}
+> [!NOTE]
+> - `cheesewaf user` 拥有命令别名 `cheesewaf users`，用法完全一致。
+> - `cheesewaf healthcheck` 为服务探针隐藏命令（常用于容器健康检查探针），不展示在 `--help` 列表中。
+> - 交互式终端 TUI 面板主命令为 `cheesewaf cli`，同时支持别名 `cheesewaf panel`。
 
 ### 5. 日志支持包打包（`logs`） {#cmd-logs}
 
@@ -253,6 +252,5 @@ waf-cli
 cheesewaf healthcheck
 ```
 
-{{% pageinfo color="info" %}}
-在 Windows 环境下若需直接使用 `waf-cli` 命令名称，可将 `cheesewaf.exe` 复制或创建别名为 `waf-cli.exe`。
-{{% /pageinfo %}}
+> [!NOTE]
+> 在 Windows 环境下若需直接使用 `waf-cli` 命令名称，可将 `cheesewaf.exe` 复制或创建别名为 `waf-cli.exe`。

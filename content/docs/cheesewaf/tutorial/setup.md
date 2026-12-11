@@ -82,6 +82,5 @@ Follow the on-screen steps:
 
 Upon completing initialization, navigating to the admin endpoint redirects to the Web Console login view. Local credentials can subsequently be managed using `waf-cli` or `cheesewaf user`.
 
-{{% pageinfo color="info" %}}
-The generated configuration may contain an `update.ota.server` value, but OTA is disabled by default and the current binary has no updater worker. It cannot download or install rules or binaries through OTA; keep `update.ota.enabled: false`.
-{{% /pageinfo %}}
+> [!NOTE]
+> The generated configuration may contain an `update.ota.server` value, but OTA is disabled by default and the current binary has no updater worker. It cannot download or install rules or binaries through OTA; keep `update.ota.enabled: false`.

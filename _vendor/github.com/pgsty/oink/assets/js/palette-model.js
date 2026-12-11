@@ -2,7 +2,7 @@
 (function (global) {
   'use strict';
 
-  var CJK = /[぀-ヿ㐀-䶿一-鿿豈-﫿]/;
+  var CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
 
   function lexical(a, b) {
     a = String(a || '');
@@ -65,8 +65,8 @@
 
   function actionRows(registry, query) {
     // Built-in actions lead in manifest order, which mirrors the navbar
-    // (version, language, theme, GitHub); configured site commands trail in
-    // their configured order (PRD 6).
+    // (Space, language, version, appearance, GitHub); configured site commands trail in
+    // their configured order.
     var rows = [];
     registry.list({ placement: 'palette' }).forEach(function (action) {
       rows.push({

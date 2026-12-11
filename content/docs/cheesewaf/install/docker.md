@@ -44,10 +44,9 @@ volumes:
   cheesewaf-logs:
 ```
 
-{{% pageinfo color="info" %}}
-When building locally, ensure the build context points to the root of the CheeseWAF repository so both the frontend (`web/`) and backend Go modules build successfully.
-The sample `8080:8080` mapping publishes the data-plane listener on all Docker host interfaces. Put it behind an intentional firewall/reverse-proxy policy, or bind it to a controlled interface; only the admin mapping is loopback-bound by default.
-{{% /pageinfo %}}
+> [!NOTE]
+> When building locally, ensure the build context points to the root of the CheeseWAF repository so both the frontend (`web/`) and backend Go modules build successfully.
+> The sample `8080:8080` mapping publishes the data-plane listener on all Docker host interfaces. Put it behind an intentional firewall/reverse-proxy policy, or bind it to a controlled interface; only the admin mapping is loopback-bound by default.
 
 ## Launching & Initialization {#start}
 

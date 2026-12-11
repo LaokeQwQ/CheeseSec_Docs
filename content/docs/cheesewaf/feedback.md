@@ -20,9 +20,8 @@ For operational defects, bugs, runtime errors, documentation corrections, or fea
 | **Plugin Ecosystem** | [LaokeQwQ/CheeseSec_Plugin Issues](https://github.com/LaokeQwQ/CheeseSec_Plugin/issues) | CRP specification, package manifests, and registry admission policies |
 | **Technical Documentation** | [LaokeQwQ/CheeseSec_Docs Issues](https://github.com/LaokeQwQ/CheeseSec_Docs/issues) | Documentation accuracy, clarity, and bilingual synchronization |
 
-{{% pageinfo color="info" %}}
-**Issue Submission Guidelines**: Include your operating system, architecture, CheeseWAF version (`cheesewaf version`), deployment mode (systemd service or Docker), and minimal reproduction steps. Sanitize logs to ensure database credentials, API tokens, and private keys are never exposed in public issues.
-{{% /pageinfo %}}
+> [!NOTE]
+> **Issue Submission Guidelines**: Include your operating system, architecture, CheeseWAF version (`cheesewaf version`), deployment mode (systemd service or Docker), and minimal reproduction steps. Sanitize logs to ensure database credentials, API tokens, and private keys are never exposed in public issues.
 
 ### 2. Email Correspondence
 

@@ -1,53 +1,50 @@
 {{- $page := . -}}
 {{- $format := lower ($page.Store.Get "tdOutputFormat" | default "html") -}}
 {{- $types := slice "docs" "book" "blog" -}}
-{{- with $page.Site.Params.ui.pager -}}
-  {{- if not (reflect.IsMap .) -}}
-    {{- errorf "params.ui.pager must be a map" -}}
-  {{- else if isset . "types" -}}
-    {{- $types = .types -}}
-  {{- end -}}
+{{- if isset $page.Site.Params.ui "pager_types" -}}
+  {{- $types = index $page.Site.Params.ui "pager_types" -}}
 {{- end -}}
 {{- if not (reflect.IsSlice $types) -}}
-  {{- errorf "params.ui.pager.types must be an array of docs, book, and/or blog" -}}
+  {{- warnf "params.ui.pager_types must be an array of docs, book, and/or blog; got %v; using the default [docs book blog]" $types -}}
+  {{- $types = slice "docs" "book" "blog" -}}
 {{- end -}}
+{{- $keptTypes := slice -}}
 {{- range $types -}}
   {{- if or (ne (printf "%T" .) "string") (not (in (slice "docs" "book" "blog") .)) -}}
-    {{- errorf "invalid params.ui.pager.types value %q (allowed: docs | book | blog)" . -}}
+    {{- warnf "invalid params.ui.pager_types value %q (allowed: docs | book | blog); dropping it" . -}}
+  {{- else -}}
+    {{- $keptTypes = $keptTypes | append . -}}
   {{- end -}}
 {{- end -}}
+{{- $types = $keptTypes -}}
 
 {{- $enabled := and (eq $format "html") (in $types $page.Type) -}}
 {{- if isset $page.Params "pager" -}}
   {{- if ne (printf "%T" $page.Params.pager) "bool" -}}
-    {{- errorf "front matter pager must be a boolean at %s" $page.Path -}}
-  {{- end -}}
-  {{- if not $page.Params.pager }}{{ $enabled = false }}{{ end -}}
+    {{- warnf "front matter pager must be a boolean at %s; ignoring the override" $page.Path -}}
+  {{- else }}{{ $enabled = and (eq $format "html") $page.Params.pager }}{{ end -}}
 {{- end -}}
+
+{{- /* Blog lists own pagination, not a link into the article sequence. */ -}}
+{{- if and (eq $page.Type "blog") (not $page.IsPage) }}{{ $enabled = false }}{{ end -}}
 
 {{- $prev := false -}}
 {{- $next := false -}}
 {{- if $enabled -}}
-  {{- if eq $page.Type "blog" -}}
-    {{- $prev = $page.PrevInSection -}}
-    {{- $next = $page.NextInSection -}}
-  {{- else -}}
-    {{- $root := partial "shell/sidebar-root.html" $page -}}
-    {{- $pages := partialCached "shell/nav-flatten.html"
-        (dict "page" $page "root" $root)
-        $root.RelPermalink $page.Site.Language.Lang $page.Type -}}
-    {{- $position := newScratch -}}
-    {{- $position.Set "index" -1 -}}
-    {{- range $index, $candidate := $pages -}}
-      {{- if eq $candidate.RelPermalink $page.RelPermalink -}}
-        {{- $position.Set "index" $index -}}
-      {{- end -}}
+  {{- $root := partial "shell/sidebar-root.html" $page -}}
+  {{- $pages := partialCached "shell/nav-flatten.html"
+      (dict "page" $page "root" $root)
+      (or $root.RelPermalink $root.Path) $page.Site.Language.Lang $page.Type -}}
+  {{- $index := -1 -}}
+  {{- range $candidateIndex, $candidate := $pages -}}
+    {{- if eq $candidate.RelPermalink $page.RelPermalink -}}
+      {{- $index = $candidateIndex -}}
+      {{- break -}}
     {{- end -}}
-    {{- $index := $position.Get "index" -}}
-    {{- if ge $index 0 -}}
-      {{- if gt $index 0 }}{{ $prev = index $pages (sub $index 1) }}{{ end -}}
-      {{- if lt (add $index 1) (len $pages) }}{{ $next = index $pages (add $index 1) }}{{ end -}}
-    {{- end -}}
+  {{- end -}}
+  {{- if ge $index 0 -}}
+    {{- if gt $index 0 }}{{ $prev = index $pages (sub $index 1) }}{{ end -}}
+    {{- if lt (add $index 1) (len $pages) }}{{ $next = index $pages (add $index 1) }}{{ end -}}
   {{- end -}}
 {{- end -}}
 

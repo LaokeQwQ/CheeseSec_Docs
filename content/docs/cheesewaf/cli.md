@@ -249,10 +249,9 @@ waf-cli
 cheesewaf healthcheck
 ```
 
-{{% pageinfo color="info" %}}
-On Windows systems, if you wish to run `waf-cli` directly by name, copy or create an alias from `cheesewaf.exe` to `waf-cli.exe`.
-
-The TUI subcommand's canonical spelling is `cheesewaf cli`; `cheesewaf panel` remains available as a compatibility alias.
-
-`cheesewaf user` also accepts the `users` alias. `cheesewaf healthcheck` is intentionally hidden from normal `--help` output and is used by service/container probes.
-{{% /pageinfo %}}
+> [!NOTE]
+> On Windows systems, if you wish to run `waf-cli` directly by name, copy or create an alias from `cheesewaf.exe` to `waf-cli.exe`.
+>
+> The TUI subcommand's canonical spelling is `cheesewaf cli`; `cheesewaf panel` remains available as a compatibility alias.
+>
+> `cheesewaf user` also accepts the `users` alias. `cheesewaf healthcheck` is intentionally hidden from normal `--help` output and is used by service/container probes.

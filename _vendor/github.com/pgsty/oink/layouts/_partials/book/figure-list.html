@@ -1,19 +1,22 @@
+{{- if ne hugo.Context.MarkupScope "td-book-targets" -}}
 {{- $page := .page -}}
 {{- $kind := .kind | default "fig" -}}
-{{- $format := lower ($page.Store.Get "tdOutputFormat" | default "html") -}}
+{{- $format := partial "content/markup-format.html" $page -}}
 {{- $aggregate := and (eq $format "print") ($page.Store.Get "tdBookAggregate") -}}
 {{- $entries := slice -}}
 {{- $root := partial "shell/sidebar-root.html" $page -}}
-{{- $sequence := partialCached "shell/nav-flatten.html" (dict "page" $page "root" $root) $root.Path $page.Site.Language.Lang -}}
+{{- $sequence := partialCached "shell/nav-flatten.html" (dict "page" $page "root" $root) (or $root.RelPermalink $root.Path) $page.Site.Language.Lang $page.Type -}}
 {{- range $sequence -}}
   {{- if eq . $page }}{{ continue }}{{ end -}}
-  {{- $discard := .Content -}}
+  {{- /* Collect numbered targets without recursively expanding a sibling's
+         whole-book lists or occupying its ordinary content render. */ -}}
+  {{- $discard := (.Markup "td-book-targets").Render.Content -}}
   {{- range (.Store.Get "tdBookTargetOrder" | default dict) -}}
     {{- if eq .kind $kind }}{{ $entries = $entries | append . }}{{ end -}}
   {{- end -}}
 {{- end -}}
 {{- if $entries -}}
-  {{- if in (slice "markdown" "rss") $format -}}
+  {{- if eq $format "markdown" -}}
   {{- $rows := slice -}}
   {{- range $entries -}}
     {{- $label := partial "book/label.html" . -}}
@@ -25,8 +28,10 @@
   {{- else -}}
 <ol class="td-book-figures td-book-figures--{{ $kind }}">
   {{- range $entries }}
-  <li><a href="{{ if $aggregate }}#{{ .id }}{{ else }}{{ .page.RelPermalink }}#{{ .id }}{{ end }}"><span class="td-book-label">{{ partial "book/label.html" . }}</span>{{ with .caption }} <span class="td-book-figures__caption">— {{ . }}</span>{{ end }}</a></li>
+  {{- $inAggregate := and $aggregate (ne .page.Params.no_print true) -}}
+  <li><a href="{{ if $inAggregate }}#{{ .id }}{{ else }}{{ .page.RelPermalink }}#{{ .id }}{{ end }}"><span class="td-book-label">{{ partial "book/label.html" . }}</span>{{ with .caption }} <span class="td-book-figures__caption">— {{ . }}</span>{{ end }}</a></li>
   {{- end }}
 </ol>
   {{- end -}}
+{{- end -}}
 {{- end -}}

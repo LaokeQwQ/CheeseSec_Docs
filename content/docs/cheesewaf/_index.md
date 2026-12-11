@@ -9,9 +9,8 @@ CheeseWAF is a commercial-grade self-hosted Web Application Firewall (WAF) distr
 
 Architecturally, CheeseWAF separates the **Data Plane** request forwarding path from the **Management Plane** and the asynchronous ALAP review pipeline. The `cheesewaf` process orchestrates both planes concurrently: the Data Plane executes bounded, low-latency synchronous inspection and reverse proxying, while the Management Plane hosts the management API, Web console, and background review workers—ensuring synchronous HTTP request paths are never blocked by remote LLM inference.
 
-{{% pageinfo color="info" %}}
-Official releases are available on [GitHub Releases](https://github.com/LaokeQwQ/CheeseWAF/releases). The project is open-source under the [Apache License 2.0](https://github.com/LaokeQwQ/CheeseWAF/blob/master/LICENSE).
-{{% /pageinfo %}}
+> [!NOTE]
+> Official releases are available on [GitHub Releases](https://github.com/LaokeQwQ/CheeseWAF/releases). The project is open-source under the [Apache License 2.0](https://github.com/LaokeQwQ/CheeseWAF/blob/master/LICENSE).
 
 ## Why CheeseWAF {#why-cheesewaf}
 
@@ -55,14 +54,32 @@ CheeseWAF exposes services on the following default listener endpoints:
 
 ## Documentation Roadmap {#start-here}
 
-{{< nav-cards cols="2" >}}
-{{< nav-card title="Deployment & Installation" link="/docs/cheesewaf/install/" icon="fa-solid fa-download" desc="Step-by-step guides for Linux (systemd), Docker Compose, Windows, and macOS environments." />}}
-{{< nav-card title="Quick Start" link="/docs/cheesewaf/tutorial/" icon="fa-solid fa-rocket" desc="Initial system setup, reverse proxy site onboarding, and connecting LLM review providers." />}}
-{{< nav-card title="Core Concepts" link="/docs/cheesewaf/concepts/" icon="fa-solid fa-diagram-project" desc="In-depth breakdown of the request lifecycle, paranoia levels, payload isolation, and unified RBAC." />}}
-{{< nav-card title="Security Policies" link="/docs/cheesewaf/protection/" icon="fa-solid fa-shield" desc="AST semantic engine, custom regex rules, IP/GeoIP filtering, bot challenges, sharded sliding-window counter rate limiting, and ACLs." />}}
-{{< nav-card title="Gateway Adapters" link="/docs/cheesewaf/adapters/" icon="fa-solid fa-network-wired" desc="Self-hosted Go adapter (adapterd) for NGINX and Envoy, enabling low-coupling traffic inspection and fail-closed defense." />}}
-{{< nav-card title="Plugins & CRP" link="/docs/cheesewaf/plugins/" icon="fa-solid fa-puzzle-piece" desc="CRP v1 offline package format, Ed25519 threshold verification, content-addressed staging, and temporary egress auditing." />}}
-{{< nav-card title="Air-gapped Operations" link="/docs/cheesewaf/operations/" icon="fa-solid fa-lock" desc="Offline package integrity verification, local storage maintenance, and operational management under air-gapped constraints." />}}
-{{< nav-card title="Standalone Control Runtime" link="/docs/cheesewaf/control-plane-runtime/" icon="fa-solid fa-server" desc="Operational guidance for cheesewaf-control startup flags, security validation checks, local probes, and cluster join modes." />}}
-{{< nav-card title="Developer's Words" link="/docs/cheesewaf/developer-words/" icon="fa-solid fa-heart" desc="Design motivations, engineering philosophy, and personal reflections from the creator." />}}
-{{< /nav-cards >}}
+{{< cards >}}
+{{< card title="Deployment & Installation" link="/docs/cheesewaf/install/" icon="fa-solid fa-download" >}}
+Step-by-step guides for Linux (systemd), Docker Compose, Windows, and macOS environments.
+{{< /card >}}
+{{< card title="Quick Start" link="/docs/cheesewaf/tutorial/" icon="fa-solid fa-rocket" >}}
+Initial system setup, reverse proxy site onboarding, and connecting LLM review providers.
+{{< /card >}}
+{{< card title="Core Concepts" link="/docs/cheesewaf/concepts/" icon="fa-solid fa-diagram-project" >}}
+In-depth breakdown of the request lifecycle, paranoia levels, payload isolation, and unified RBAC.
+{{< /card >}}
+{{< card title="Security Policies" link="/docs/cheesewaf/protection/" icon="fa-solid fa-shield" >}}
+AST semantic engine, custom regex rules, IP/GeoIP filtering, bot challenges, sharded sliding-window counter rate limiting, and ACLs.
+{{< /card >}}
+{{< card title="Gateway Adapters" link="/docs/cheesewaf/adapters/" icon="fa-solid fa-network-wired" >}}
+Self-hosted Go adapter (adapterd) for NGINX and Envoy, enabling low-coupling traffic inspection and fail-closed defense.
+{{< /card >}}
+{{< card title="Plugins & CRP" link="/docs/cheesewaf/plugins/" icon="fa-solid fa-puzzle-piece" >}}
+CRP v1 offline package format, Ed25519 threshold verification, content-addressed staging, and temporary egress auditing.
+{{< /card >}}
+{{< card title="Air-gapped Operations" link="/docs/cheesewaf/operations/" icon="fa-solid fa-lock" >}}
+Offline package integrity verification, local storage maintenance, and operational management under air-gapped constraints.
+{{< /card >}}
+{{< card title="Standalone Control Runtime" link="/docs/cheesewaf/control-plane-runtime/" icon="fa-solid fa-server" >}}
+Operational guidance for cheesewaf-control startup flags, security validation checks, local probes, and cluster join modes.
+{{< /card >}}
+{{< card title="Developer's Words" link="/docs/cheesewaf/developer-words/" icon="fa-solid fa-heart" >}}
+Design motivations, engineering philosophy, and personal reflections from the creator.
+{{< /card >}}
+{{< /cards >}}

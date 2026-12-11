@@ -20,9 +20,8 @@ CheeseSec 鼓励社区参与和技术反馈。根据问题性质的不同，请�
 | **插件生态与规范** | [LaokeQwQ/CheeseSec_Plugin Issues](https://github.com/LaokeQwQ/CheeseSec_Plugin/issues) | CRP 插件规范、元数据清单与发布注册相关问题 |
 | **技术文档** | [LaokeQwQ/CheeseSec_Docs Issues](https://github.com/LaokeQwQ/CheeseSec_Docs/issues) | 官方文档内容纠错、结构优化与翻译对齐建议 |
 
-{{% pageinfo color="info" %}}
-**提交建议**：提交 Issue 时，请尽量附带操作系统环境、软件版本号（`cheesewaf version`）、部署方式（Linux 服务或 Docker）及最小可复现步骤。请注意脱敏，切勿在公开 Issue 中包含数据库凭据、API Token 或明文私钥。
-{{% /pageinfo %}}
+> [!NOTE]
+> **提交建议**：提交 Issue 时，请尽量附带操作系统环境、软件版本号（`cheesewaf version`）、部署方式（Linux 服务或 Docker）及最小可复现步骤。请注意脱敏，切勿在公开 Issue 中包含数据库凭据、API Token 或明文私钥。
 
 ### 2. 邮件交流
 

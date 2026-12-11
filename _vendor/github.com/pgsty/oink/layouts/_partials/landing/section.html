@@ -27,6 +27,7 @@
   "steps" "landing/sections/steps.html"
   "timeline" "landing/sections/timeline.html"
   "code-plate" "landing/sections/code-plate.html"
+  "preview" "landing/sections/preview.html"
   "case-study" "landing/sections/case-study.html"
   "download" "landing/sections/download.html"
   "bar-chart" "landing/sections/bar-chart.html"
@@ -49,6 +50,6 @@
       "id" $id
       "index" $.index
     ) -}}
-{{- else if and $enabled $data -}}
+{{- else if and $enabled (not $template) -}}
   {{- warnf "OINK landing page: unknown section type %q" $rawType -}}
 {{- end -}}

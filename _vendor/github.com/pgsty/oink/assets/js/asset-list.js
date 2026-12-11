@@ -20,46 +20,17 @@
     return lines.length ? lines.join('\n') + '\n' : '';
   }
 
-  function fallbackCopy(text, doc) {
-    var textarea = doc.createElement('textarea');
-    textarea.value = text;
-    textarea.setAttribute('readonly', '');
-    textarea.style.position = 'fixed';
-    textarea.style.inset = '-9999px auto auto -9999px';
-    doc.body.appendChild(textarea);
-    textarea.select();
-    textarea.setSelectionRange(0, textarea.value.length);
-    var copied = false;
-    try {
-      copied = doc.execCommand('copy');
-    } finally {
-      textarea.remove();
-    }
-    if (!copied) throw new Error('clipboard fallback was rejected');
-  }
-
   function writeClipboard(text, doc) {
-    var clipboard = global.navigator && global.navigator.clipboard;
-    if (clipboard && typeof clipboard.writeText === 'function') {
-      try {
-        return Promise.resolve(clipboard.writeText(text)).catch(function () {
-          fallbackCopy(text, doc);
-        });
-      } catch (_) {
-        fallbackCopy(text, doc);
-        return Promise.resolve();
-      }
-    }
-    fallbackCopy(text, doc);
-    return Promise.resolve();
+    return global.OinkClipboard.writeText(text, doc, global.navigator);
   }
 
-  function setControl(button, state, label) {
-    button.setAttribute('data-state', state);
-    button.setAttribute('aria-label', label);
-    button.setAttribute('title', label);
+  function setControl(button, state, textLabel, ariaLabel) {
+    var accessible = ariaLabel || textLabel;
+    button.setAttribute('data-td-state', state);
+    button.setAttribute('aria-label', accessible);
+    button.setAttribute('title', accessible);
     var labelNode = button.querySelector('span');
-    if (labelNode) labelNode.textContent = label;
+    if (labelNode) labelNode.textContent = textLabel;
     var icon = button.querySelector('i');
     if (icon) {
       icon.className = state === 'success'
@@ -71,9 +42,10 @@
   }
 
   function resetControl(button) {
-    var label = button.getAttribute('data-label-copy') || 'Copy';
-    setControl(button, 'idle', label);
-    button.disabled = false;
+    var textLabel = button.getAttribute('data-td-label-copy') || 'Copy';
+    var ariaLabel = button.getAttribute('data-td-aria-copy') || textLabel;
+    setControl(button, 'idle', textLabel, ariaLabel);
+    button.removeAttribute('aria-disabled');
   }
 
   function scheduleReset(button) {
@@ -86,7 +58,7 @@
   }
 
   function copyFromControl(button, doc) {
-    if (!button || button.disabled) return Promise.resolve(false);
+    if (!button || button.disabled || button.getAttribute('aria-disabled') === 'true') return Promise.resolve(false);
     var root = button.closest('[data-td-asset-list]');
     if (!root) return Promise.resolve(false);
     var row = button.closest('[data-td-asset]');
@@ -97,19 +69,20 @@
     if (!button.hasAttribute('data-td-asset-copy-all')) text += '\n';
 
     var status = root.querySelector('[data-td-asset-status]');
-    button.disabled = true;
+    button.setAttribute('aria-disabled', 'true');
     if (status) status.textContent = '';
     return writeClipboard(text, doc).then(function () {
-      var label = button.getAttribute('data-label-copied') || 'Copied';
+      var label = button.getAttribute('data-td-label-copied') || 'Copied';
       setControl(button, 'success', label);
       if (status) status.textContent = label;
       scheduleReset(button);
       return true;
     }).catch(function (error) {
-      var label = button.getAttribute('data-label-copy') || 'Copy';
+      var label = button.getAttribute('data-td-label-error') || button.getAttribute('data-td-label-copy') || 'Copy failed';
       setControl(button, 'error', label);
       if (status) status.textContent = label;
-      button.disabled = false;
+      button.removeAttribute('aria-disabled');
+      scheduleReset(button);
       if (global.console && typeof global.console.error === 'function') {
         global.console.error('OINK asset list: unable to copy checksums:', error);
       }

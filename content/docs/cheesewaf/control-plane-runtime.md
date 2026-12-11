@@ -7,9 +7,8 @@ description: Command-line boundary, startup checks, local status endpoints, and 
 
 The repository includes `cheesewaf-control`, a separate control-plane process. It opens the control-plane PostgreSQL adapter and the native-raft runtime, then exposes a local status server. It does not handle WAF requests, host the Web Console, or replace the main `cheesewaf serve` process.
 
-{{% pageinfo color="warning" %}}
-This page describes the current source and runtime contract. It is not a deployment recipe for high availability. The main `cheesewaf serve` path still uses `storage.profile: temporary` with embedded SQLite and still rejects the production management profile with `ErrProductionStorageUnavailable`. The standalone process does not provide empty-cluster initialization, a remote join workflow, plugin installation, OTA, or CWEDP execution.
-{{% /pageinfo %}}
+> [!WARNING]
+> This page describes the current source and runtime contract. It is not a deployment recipe for high availability. The main `cheesewaf serve` path still uses `storage.profile: temporary` with embedded SQLite and still rejects the production management profile with `ErrProductionStorageUnavailable`. The standalone process does not provide empty-cluster initialization, a remote join workflow, plugin installation, OTA, or CWEDP execution.
 
 ## Command boundary {#command}
 

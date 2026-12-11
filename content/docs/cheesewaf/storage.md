@@ -67,9 +67,8 @@ For enterprise-scale access logs, CheeseWAF streams events asynchronously to ext
 | `storage.elasticsearch` | Direct indexing into Elasticsearch or OpenSearch clusters for Kibana dashboards |
 | `storage.redis` | Reserved integration; not the current Bot challenge backend |
 
-{{% pageinfo color="info" %}}
-To prevent SSRF attacks, external storage endpoints for ClickHouse, VictoriaLogs, and Elasticsearch resolving to private IP ranges require setting `allow_private_endpoint: true` (PostgreSQL and Redis drivers do not carry this field). Test connectivity via `POST /api/system/storage/test` prior to cutover.
-{{% /pageinfo %}}
+> [!NOTE]
+> To prevent SSRF attacks, external storage endpoints for ClickHouse, VictoriaLogs, and Elasticsearch resolving to private IP ranges require setting `allow_private_endpoint: true` (PostgreSQL and Redis drivers do not carry this field). Test connectivity via `POST /api/system/storage/test` prior to cutover.
 
 ## 4. Automated Task Scheduler {#scheduler}
 

@@ -7,9 +7,8 @@ description: Apache License 2.0 open-source licensing terms, trademark usage not
 
 CheeseWAF source code is open-source under the [Apache License 2.0](https://github.com/LaokeQwQ/CheeseWAF/blob/master/LICENSE).
 
-{{% pageinfo color="info" %}}
-The CheeseSec and CheeseWAF brand names, typography, and product logos are protected trademarks and are not granted under the Apache 2.0 open-source license. When redistributing or referencing project branding, adhere to the `NOTICE` guidelines located in the [CheeseSec_pages](https://github.com/LaokeQwQ/CheeseSec_pages) repository.
-{{% /pageinfo %}}
+> [!NOTE]
+> The CheeseSec and CheeseWAF brand names, typography, and product logos are protected trademarks and are not granted under the Apache 2.0 open-source license. When redistributing or referencing project branding, adhere to the `NOTICE` guidelines located in the [CheeseSec_pages](https://github.com/LaokeQwQ/CheeseSec_pages) repository.
 
 ## Ecosystem Repository Directory {#repos}
 

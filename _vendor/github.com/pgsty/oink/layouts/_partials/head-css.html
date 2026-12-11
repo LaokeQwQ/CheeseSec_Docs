@@ -1,47 +1,31 @@
-{{ $scssMain := "scss/main.scss" -}}
-{{ $scss := resources.Get $scssMain
-      | toCSS (dict "enableSourceMap" (not hugo.IsProduction)) -}}
-{{/* Font Awesome 7's source SCSS requires Dart Sass, while Hugo Extended
-     uses LibSass. Concatenate the official compiled CSS so the dependency
-     stays local and remains part of the theme's single stylesheet. */ -}}
-{{ $fontAwesome := slice
-      (resources.Get "third_party/Font-Awesome/css/fontawesome.css")
-      (resources.Get "third_party/Font-Awesome/css/solid.css")
-      (resources.Get "third_party/Font-Awesome/css/regular.css")
-      (resources.Get "third_party/Font-Awesome/css/brands.css")
--}}
-{{ $css := $fontAwesome | append $scss | resources.Concat "scss/main.css" -}}
-
-{{ if hugo.IsProduction -}}
-  {{ $css = $css | minify | fingerprint -}}
-  <link rel="preload" href="{{ $css.RelPermalink }}" as="style" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
-{{ end -}}
-
-{{ with $css -}}
-  <link href="{{ .RelPermalink }}" rel="stylesheet"
-  {{- with .Data.Integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end -}}
-  >
-{{ else -}}
-  {{ errorf "Resource not found or error building CSS: %s" $scssMain -}}
-{{ end -}}
-
-{{/* Bootstrap publishes its RTL transform as a release artifact. Keep that
-consumer-side artifact local instead of invoking PostCSS/rtlcss during a Hugo
-build. The main bundle already supplies Bootstrap and project color tokens, so
-strip only the RTL artifact's first light/dark token blocks before publishing
-it. Directional rules remain later in the cascade; project token overrides keep
-their ordinary specificity and source order. */ -}}
-{{ if eq .Site.Language.Direction "rtl" -}}
-  {{ $rtl := resources.Get "third_party/bootstrap/dist/css/bootstrap.rtl.min.css" -}}
-  {{ $rtlContent := replaceRE `:root,\[data-bs-theme=light\]\{[^}]*\}` "" $rtl.Content 1 -}}
-  {{ $rtlContent = replaceRE `\[data-bs-theme=dark\]\{[^}]*\}` "" $rtlContent 1 -}}
-  {{ $rtl = resources.FromString "third_party/bootstrap/dist/css/bootstrap.rtl.oink.min.css" $rtlContent -}}
-  {{ if hugo.IsProduction -}}
-    {{ $rtl = $rtl | fingerprint -}}
-  {{ end -}}
-  <link href="{{ $rtl.RelPermalink }}" rel="stylesheet"
-  {{- with $rtl.Data.Integrity }} integrity="{{ . }}" crossorigin="anonymous"{{ end -}}
-  >
-{{ end -}}
-
-{{- /**/ -}}
+{{- /* Page.Store is shared by a page's outputs. A standalone Print layout may
+       call this partial without going through the theme's base template. */ -}}
+{{- $page := . -}}
+{{- $format := lower (.Store.Get "tdOutputFormat" | default "html") -}}
+{{- if .OutputFormats.Get "print" -}}
+  {{- $format = string (.Render "_td-css-format") -}}
+{{- end -}}
+{{- $layout := lower $page.Layout -}}
+{{- $surface := $page.Store.Get (printf "tdStyleLayout/%s" $format) -}}
+{{- $landing := or (eq $surface "landing") (and (not $surface) (or (eq $layout "landing") (and $page.IsHome (ne $page.Type "expo")))) -}}
+{{- $expo := false -}}
+{{- if and (eq $format "html") (not $landing) -}}
+  {{- if eq ($surface | default $page.Type) "expo" -}}
+    {{- $expo = true -}}
+  {{- else if or (eq $surface "blog") (and (not $surface) $page.IsSection (eq $page.Type "blog") (not $layout)) -}}
+    {{- $presentation := partial "shell/blog-index-presentation.html" $page -}}
+    {{- $expo = $presentation.gallery -}}
+  {{- end -}}
+{{- end -}}
+{{- $site := $page.Site -}}
+{{- $preset := partialCached "preset-config.html" "preset-global" $site.Language.Lang -}}
+{{- $sharedHead := (try (templates.Current.Key)).Value -}}
+{{- $bundles := slice -}}
+{{- if or $expo $sharedHead }}{{ $bundles = $bundles | append "expo" }}{{ end -}}
+{{- if or $landing $sharedHead }}{{ $bundles = $bundles | append "landing-page" }}{{ end -}}
+{{- if $preset.hasExperimental }}{{ $bundles = $bundles | append "experimental-presets" }}{{ end -}}
+{{- /* An overridden targets partial may pair any HTML content type. The
+       stylesheet stays inside a template until the reader or its pane opens. */ -}}
+{{- if and (eq $format "html") (partialCached "compare/enabled.html" $page $site.Language.Lang $site.BaseURL) }}{{ $bundles = $bundles | append "compare" }}{{ end -}}
+{{- partialCached "css/head-links.html" (dict "site" $site "bundles" $bundles)
+    $site.BaseURL $site.Language.Lang $site.Language.Direction $site.Version.Name $site.Role.Name $bundles -}}

@@ -32,9 +32,8 @@ protection:
 | `exempt_path_prefixes` | Whitelist of URI prefixes exempt from challenges (e.g., `/health`) |
 | `suspicious_user_agents` | User-Agent substring matches that immediately escalate to full human verification |
 
-{{% pageinfo color="warning" %}}
-Do not check challenge signing `secret` values into version control. When the value is empty or a known placeholder, setup/startup generates a strong runtime secret and persists it in the protected runtime configuration or runtime secret file according to the selected deployment; it is not an in-memory-only guarantee. Keep the runtime path and permissions private.
-{{% /pageinfo %}}
+> [!WARNING]
+> Do not check challenge signing `secret` values into version control. When the value is empty or a known placeholder, setup/startup generates a strong runtime secret and persists it in the protected runtime configuration or runtime secret file according to the selected deployment; it is not an in-memory-only guarantee. Keep the runtime path and permissions private.
 
 ## Challenge Types & Interaction Mechanisms {#kinds}
 

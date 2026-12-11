@@ -1,12 +1,7 @@
-{{- /* Render page content once, then register an enabled, usable Zoom candidate. */ -}}
 {{- $content := .Content -}}
-{{- $outputFormat := lower (.Store.Get "tdOutputFormat" | default "html") -}}
-{{- if eq $outputFormat "html" -}}
-  {{- $config := partial "content/image-zoom-config.html" . -}}
-  {{- if and $config.enable (not (.Store.Get "hasImageZoom" | default false)) -}}
-    {{- if partial "content/image-zoom-candidate.html" (dict "html" $content) -}}
-      {{- .Store.Set "hasImageZoom" true -}}
-    {{- end -}}
-  {{- end -}}
+{{- partial "code/register-rendered-ids.html" (dict "page" . "content" $content) -}}
+{{- partial "content/register-derived.html" (dict "page" . "html" $content "raw" .RawContent) -}}
+{{- if and .Site.Params.offline_search (eq (lower (.Store.Get "tdOutputFormat" | default "html")) "html") -}}
+  {{- .Store.Set "tdSearchRenderedHTML" true -}}
 {{- end -}}
 {{- return $content -}}

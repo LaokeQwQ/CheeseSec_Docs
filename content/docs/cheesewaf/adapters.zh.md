@@ -101,9 +101,8 @@ http_filters:
         pack_as_bytes: true
 ```
 
-{{% pageinfo color="warning" %}}
-当 Envoy 报告 `x-envoy-auth-partial-body: true` 时，适配器会将契约标记为不完整；若核心未明确阻断，适配器仍会强制返回 HTTP 413，避免大包截断绕过检查。
-{{% /pageinfo %}}
+> [!WARNING]
+> 当 Envoy 报告 `x-envoy-auth-partial-body: true` 时，适配器会将契约标记为不完整；若核心未明确阻断，适配器仍会强制返回 HTTP 413，避免大包截断绕过检查。
 
 ## 适配器运行与环境变量参考 {#env}
 

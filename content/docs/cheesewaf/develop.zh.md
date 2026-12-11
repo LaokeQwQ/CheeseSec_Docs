@@ -16,9 +16,8 @@ description: 开发环境依赖、前后端编译流程、单元测试与内置�
 
 CheeseWAF 采用单二进制打包架构，编译时会将前端 React 产物嵌入 Go 二进制中：
 
-{{% pageinfo color="warning" %}}
-**前端资源嵌入提醒**：从源码构建可执行文件若需包含 Web 控制台，必须先执行 `bash scripts/ci/build-web.sh`。该脚本使用 `npm ci --ignore-scripts` 并以 `CHEESEWAF_AGENT_EYES=0` 构建；`@agent-eyes/agent-eyes` 只允许本地开发使用，不得进入发布包或生产镜像。不要直接执行会触发该依赖 monorepo `postinstall` 的裸 `npm ci`。
-{{% /pageinfo %}}
+> [!WARNING]
+> **前端资源嵌入提醒**：从源码构建可执行文件若需包含 Web 控制台，必须先执行 `bash scripts/ci/build-web.sh`。该脚本使用 `npm ci --ignore-scripts` 并以 `CHEESEWAF_AGENT_EYES=0` 构建；`@agent-eyes/agent-eyes` 只允许本地开发使用，不得进入发布包或生产镜像。不要直接执行会触发该依赖 monorepo `postinstall` 的裸 `npm ci`。
 
 ```bash
 # 克隆仓库
@@ -53,6 +52,5 @@ cd web && npm ci --no-audit --no-fund --ignore-scripts && npm run typecheck && n
 go run ./cmd/cheesewaf-corpus --mode analyzer
 ```
 
-{{% pageinfo color="info" %}}
-`cheesewaf-corpus` 是专用于研发阶段验证 AST 分析器检出率与误报率的评测工具，仅用于本地测试，严禁作为生产守护进程运行。
-{{% /pageinfo %}}
+> [!NOTE]
+> `cheesewaf-corpus` 是专用于研发阶段验证 AST 分析器检出率与误报率的评测工具，仅用于本地测试，严禁作为生产守护进程运行。

@@ -14,9 +14,8 @@ This guide is intended for developers contributing code or building CheeseWAF di
 
 ## 2. Compile Frontend Assets & Main Daemon {#build}
 
-{{% pageinfo color="warning" %}}
-**Console Assets Embedding Note**: When compiling from source, run `bash scripts/ci/build-web.sh` before `go build`. The script uses `npm ci --ignore-scripts` and builds with `CHEESEWAF_AGENT_EYES=0`; `@agent-eyes/agent-eyes` is development-only and must not enter release packages or production images. Do not use a bare `npm ci` that triggers its monorepo `postinstall`.
-{{% /pageinfo %}}
+> [!WARNING]
+> **Console Assets Embedding Note**: When compiling from source, run `bash scripts/ci/build-web.sh` before `go build`. The script uses `npm ci --ignore-scripts` and builds with `CHEESEWAF_AGENT_EYES=0`; `@agent-eyes/agent-eyes` is development-only and must not enter release packages or production images. Do not use a bare `npm ci` that triggers its monorepo `postinstall`.
 
 ```bash
 # Clone the repository

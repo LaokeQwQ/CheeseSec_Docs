@@ -15,9 +15,8 @@ Ideal for local testing, development, and desktop workstations:
 2. Open the DMG image and drag **CheeseWAF** into your **Applications** folder.
 3. Launch CheeseWAF from Launchpad or Spotlight.
 
-{{% pageinfo color="info" %}}
-**Gatekeeper Guidance**: A release is signed and notarized only when the build has a Developer ID identity and Apple notarization credentials. The packaging script intentionally falls back to ad-hoc signing without notarization when those credentials are unavailable. Verify the exact downloaded artifact with its published signature metadata before deployment. For an ad-hoc developer build that triggers macOS security prompts, Control-click the app icon, select "Open", and confirm the prompt.
-{{% /pageinfo %}}
+> [!NOTE]
+> **Gatekeeper Guidance**: A release is signed and notarized only when the build has a Developer ID identity and Apple notarization credentials. The packaging script intentionally falls back to ad-hoc signing without notarization when those credentials are unavailable. Verify the exact downloaded artifact with its published signature metadata before deployment. For an ad-hoc developer build that triggers macOS security prompts, Control-click the app icon, select "Open", and confirm the prompt.
 
 Upon launching, the DMG application runs a lightweight browser-based local controller bound to loopback at `http://127.0.0.1:17943/`. It provides process start/stop/restart controls, status monitoring, and shortcuts to the Web Console and configuration directory. Default runtime data is saved under `~/Library/Application Support/CheeseWAF`.
 

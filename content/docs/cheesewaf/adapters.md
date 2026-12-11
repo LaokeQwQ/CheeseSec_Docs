@@ -101,9 +101,8 @@ http_filters:
         pack_as_bytes: true
 ```
 
-{{% pageinfo color="warning" %}}
-When Envoy indicates `x-envoy-auth-partial-body: true`, the adapter flags the body as incomplete and rejects the request with HTTP 413 unless the core explicitly blocks it, preventing large-payload truncation bypasses.
-{{% /pageinfo %}}
+> [!WARNING]
+> When Envoy indicates `x-envoy-auth-partial-body: true`, the adapter flags the body as incomplete and rejects the request with HTTP 413 unless the core explicitly blocks it, preventing large-payload truncation bypasses.
 
 ## Runtime Configuration Reference {#env}
 

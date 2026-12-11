@@ -26,9 +26,8 @@ protection:
 | `window` | Duration | Calculation time window (e.g., `60s`, `1m`) |
 | `burst` | Integer | Extra burst capacity accommodating temporary traffic surges |
 
-{{% pageinfo color="info" %}}
-This module enforces **global/client-level traffic shaping on the Data Plane**. For fine-grained rate limits targeting specific API endpoints (HTTP method + path), see [API Security Rate Limits](../../api-security/#rate).
-{{% /pageinfo %}}
+> [!NOTE]
+> This module enforces **global/client-level traffic shaping on the Data Plane**. For fine-grained rate limits targeting specific API endpoints (HTTP method + path), see [API Security Rate Limits](../../api-security/#rate).
 
 ## Limit Exceeded Actions {#actions}
 
