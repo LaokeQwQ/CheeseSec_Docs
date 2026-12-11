@@ -9,9 +9,8 @@ CheeseWAF 是基于 Go 语言构建的商用级自托管 Web 应用防火墙（W
 
 在架构设计上，CheeseWAF 将**数据平面（Data Plane）**请求路径与**管理平面（Management Plane）**及异步 ALAP 审查流程彻底解耦。同一个 `cheesewaf` 进程内启动两个监听平面：数据平面负责有界、低延迟的同步检测与反向代理；管理平面承载管理 API、控制台界面与后台威胁审查队列，实时请求路径绝不阻塞等待远程大模型分析。
 
-{{% pageinfo color="info" %}}
-CheeseWAF 发行包请前往 [GitHub Releases](https://github.com/LaokeQwQ/CheeseWAF/releases) 获取。项目完全开源，遵循 [Apache License 2.0](https://github.com/LaokeQwQ/CheeseWAF/blob/master/LICENSE) 协议。
-{{% /pageinfo %}}
+> [!NOTE]
+> CheeseWAF 发行包请前往 [GitHub Releases](https://github.com/LaokeQwQ/CheeseWAF/releases) 获取。项目完全开源，遵循 [Apache License 2.0](https://github.com/LaokeQwQ/CheeseWAF/blob/master/LICENSE) 协议。
 
 ## 为什么选择 CheeseWAF {#why-cheesewaf}
 
@@ -55,14 +54,32 @@ CheeseWAF 默认在以下端口提供网络服务：
 
 ## 文档导航 {#start-here}
 
-{{< nav-cards cols="2" >}}
-{{< nav-card title="安装部署" link="/zh/docs/cheesewaf/install/" icon="fa-solid fa-download" desc="涵盖 Linux (systemd)、Docker Compose、Windows 及 macOS 的安装与配置。" />}}
-{{< nav-card title="快速上手" link="/zh/docs/cheesewaf/tutorial/" icon="fa-solid fa-rocket" desc="分步指引：完成系统初始化、接入首个反向代理站点并配置大模型审查。" />}}
-{{< nav-card title="核心概念" link="/zh/docs/cheesewaf/concepts/" icon="fa-solid fa-diagram-project" desc="深入解析请求生命周期、防护等级机制、独立与夹杂特征及多端统一权限体系。" />}}
-{{< nav-card title="安全防护" link="/zh/docs/cheesewaf/protection/" icon="fa-solid fa-shield" desc="语义分析引擎、自定义正则规则、IP/GeoIP、Bot 挑战、滑动窗口限流与 ACL。" />}}
-{{< nav-card title="网关适配器" link="/zh/docs/cheesewaf/adapters/" icon="fa-solid fa-network-wired" desc="面向 NGINX 与 Envoy 的自托管 Go 适配器（adapterd），实现低耦合流量接入与安全熔断。" />}}
-{{< nav-card title="插件与 CRP" link="/zh/docs/cheesewaf/plugins/" icon="fa-solid fa-puzzle-piece" desc="CRP v1 离线资源包规范、Ed25519 多方验签、内容寻址暂存及临时出站审计。" />}}
-{{< nav-card title="隔离环境运维" link="/zh/docs/cheesewaf/operations/" icon="fa-solid fa-lock" desc="离线环境下的包完整性校验、本地存储维护以及受限网络条件下的运维管理指南。" />}}
-{{< nav-card title="独立控制面运行时" link="/zh/docs/cheesewaf/control-plane-runtime/" icon="fa-solid fa-server" desc="说明 cheesewaf-control 的启动参数、安全验证检查、本地探针与接入模式。" />}}
-{{< nav-card title="开发者想说" link="/zh/docs/cheesewaf/developer-words/" icon="fa-solid fa-heart" desc="关于 CheeseWAF 的研发初衷、设计哲学与创作者自述。" />}}
-{{< /nav-cards >}}
+{{< cards >}}
+{{< card title="安装部署" link="/zh/docs/cheesewaf/install/" icon="fa-solid fa-download" >}}
+涵盖 Linux (systemd)、Docker Compose、Windows 及 macOS 的安装与配置。
+{{< /card >}}
+{{< card title="快速上手" link="/zh/docs/cheesewaf/tutorial/" icon="fa-solid fa-rocket" >}}
+分步指引：完成系统初始化、接入首个反向代理站点并配置大模型审查。
+{{< /card >}}
+{{< card title="核心概念" link="/zh/docs/cheesewaf/concepts/" icon="fa-solid fa-diagram-project" >}}
+深入解析请求生命周期、防护等级机制、独立与夹杂特征及多端统一权限体系。
+{{< /card >}}
+{{< card title="安全防护" link="/zh/docs/cheesewaf/protection/" icon="fa-solid fa-shield" >}}
+语义分析引擎、自定义正则规则、IP/GeoIP、Bot 挑战、滑动窗口限流与 ACL。
+{{< /card >}}
+{{< card title="网关适配器" link="/zh/docs/cheesewaf/adapters/" icon="fa-solid fa-network-wired" >}}
+面向 NGINX 与 Envoy 的自托管 Go 适配器（adapterd），实现低耦合流量接入与安全熔断。
+{{< /card >}}
+{{< card title="插件与 CRP" link="/zh/docs/cheesewaf/plugins/" icon="fa-solid fa-puzzle-piece" >}}
+CRP v1 离线资源包规范、Ed25519 多方验签、内容寻址暂存及临时出站审计。
+{{< /card >}}
+{{< card title="隔离环境运维" link="/zh/docs/cheesewaf/operations/" icon="fa-solid fa-lock" >}}
+离线环境下的包完整性校验、本地存储维护以及受限网络条件下的运维管理指南。
+{{< /card >}}
+{{< card title="独立控制面运行时" link="/zh/docs/cheesewaf/control-plane-runtime/" icon="fa-solid fa-server" >}}
+说明 cheesewaf-control 的启动参数、安全验证检查、本地探针与接入模式。
+{{< /card >}}
+{{< card title="开发者想说" link="/zh/docs/cheesewaf/developer-words/" icon="fa-solid fa-heart" >}}
+关于 CheeseWAF 的研发初衷、设计哲学与创作者自述。
+{{< /card >}}
+{{< /cards >}}

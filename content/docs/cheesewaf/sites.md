@@ -13,11 +13,10 @@ In CheeseWAF, a **Site** is the fundamental administrative unit for reverse prox
 - **RESTful API**: Programmatic lifecycle automation via `GET/POST /api/sites` and `GET/PUT/DELETE /api/sites/{id}`.
 - **Nginx Config Importer**: Call `POST /api/nginx/import` to parse and import existing Nginx `server` blocks directly.
 
-{{% pageinfo color="info" %}}
-**YAML Configuration vs. REST API Schema Note**:
-- **YAML Configuration** (`cheesewaf.yaml`): Upstreams are structured objects (`upstreams: [{address: "127.0.0.1:8080", weight: 1}]`) and WAF settings are nested under `waf`.
-- **REST API DTO** (`POST /api/sites`): Uses a flat structure where `upstreams` is a string array (`["http://127.0.0.1:8080"]`) and WAF settings are flattened (`waf_enabled`, `waf_mode`, `paranoia_level`). Submitting nested objects directly to the REST API will return an unmarshaling error.
-{{% /pageinfo %}}
+> [!NOTE]
+> **YAML Configuration vs. REST API Schema Note**:
+> - **YAML Configuration** (`cheesewaf.yaml`): Upstreams are structured objects (`upstreams: [{address: "127.0.0.1:8080", weight: 1}]`) and WAF settings are nested under `waf`.
+> - **REST API DTO** (`POST /api/sites`): Uses a flat structure where `upstreams` is a string array (`["http://127.0.0.1:8080"]`) and WAF settings are flattened (`waf_enabled`, `waf_mode`, `paranoia_level`). Submitting nested objects directly to the REST API will return an unmarshaling error.
 
 ## Site Configuration Schema {#fields}
 

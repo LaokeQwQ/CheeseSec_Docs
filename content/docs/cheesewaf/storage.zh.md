@@ -67,9 +67,8 @@ Redis 配置为后续集成预留。当前运行时不会用 Redis 保存 Bot �
 | `storage.elasticsearch` | 写入 Elasticsearch / OpenSearch 索引，结合 Kibana 进行日志检索与分析 |
 | `storage.redis` | 预留集成；当前不是 Bot 挑战后端 |
 
-{{% pageinfo color="info" %}}
-出于防 SSRF 安全考量，ClickHouse、VictoriaLogs 与 Elasticsearch 外部存储地址若指向内网私网地址，需显式声明 `allow_private_endpoint: true`（PostgreSQL 与 Redis 直连驱动无此限制）。在正式切换前，建议调用 `POST /api/system/storage/test` 验证后端连通性与权限。
-{{% /pageinfo %}}
+> [!NOTE]
+> 出于防 SSRF 安全考量，ClickHouse、VictoriaLogs 与 Elasticsearch 外部存储地址若指向内网私网地址，需显式声明 `allow_private_endpoint: true`（PostgreSQL 与 Redis 直连驱动无此限制）。在正式切换前，建议调用 `POST /api/system/storage/test` 验证后端连通性与权限。
 
 ## 4. 定时任务调度器（Scheduler） {#scheduler}
 

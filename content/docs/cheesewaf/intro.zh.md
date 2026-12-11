@@ -31,9 +31,8 @@ description: 解析数据平面与 ALAP 异步研判的分工体系、旁路审�
 - **RESTful 管理接口**：承载自动化脚本与第三方运维集成的 `/api` 端点。
 - **监控与指标导出**：提供 Prometheus Metrics 采集端点与健康检查接口。
 
-{{% pageinfo color="warning" %}}
-出于安全考虑，除非已配置 TLS 加密并设置了严格的网络层访问控制（如白名单或内网访问），否则请勿将 `server.admin_public` 设为 `true`。
-{{% /pageinfo %}}
+> [!WARNING]
+> 出于安全考虑，除非已配置 TLS 加密并设置了严格的网络层访问控制（如白名单或内网访问），否则请勿将 `server.admin_public` 设为 `true`。
 
 ### ALAP 异步审查机制 {#alap}
 

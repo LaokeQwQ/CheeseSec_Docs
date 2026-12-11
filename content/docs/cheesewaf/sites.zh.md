@@ -13,11 +13,10 @@ description: 配置业务域名、上游源站负载均衡算法（轮询/加权
 - **RESTful API**：支持通过 `GET/POST /api/sites` 与 `GET/PUT/DELETE /api/sites/{id}` 接口进行自动化管理。
 - **Nginx 配置导入**：支持调用 `POST /api/nginx/import` 解析并导入现有的 Nginx `server` 块配置。
 
-{{% pageinfo color="info" %}}
-**YAML 配置层与 REST API 结构形态说明**：
-- **YAML 配置层**（`cheesewaf.yaml`）：上游为对象数组 `upstreams: [{address: "127.0.0.1:8080", weight: 1}]`，支持为节点分配权重；防护配置嵌套在 `waf` 对象中。
-- **REST API DTO 层**（`POST /api/sites`）：为扁平结构，`upstreams` 接收字符串数组（如 `["http://127.0.0.1:8080"]`），防护参数扁平铺开为 `waf_enabled`、`waf_mode` 与 `paranoia_level`（权重仅在 YAML 层承载，API 层不携带权重字段）。按 YAML 嵌套形态调用 REST API 会报错。
-{{% /pageinfo %}}
+> [!NOTE]
+> **YAML 配置层与 REST API 结构形态说明**：
+> - **YAML 配置层**（`cheesewaf.yaml`）：上游为对象数组 `upstreams: [{address: "127.0.0.1:8080", weight: 1}]`，支持为节点分配权重；防护配置嵌套在 `waf` 对象中。
+> - **REST API DTO 层**（`POST /api/sites`）：为扁平结构，`upstreams` 接收字符串数组（如 `["http://127.0.0.1:8080"]`），防护参数扁平铺开为 `waf_enabled`、`waf_mode` 与 `paranoia_level`（权重仅在 YAML 层承载，API 层不携带权重字段）。按 YAML 嵌套形态调用 REST API 会报错。
 
 ## 站点配置字段说明 {#fields}
 

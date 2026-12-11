@@ -17,9 +17,8 @@ description: 使用 DMG 镜像安装 CheeseWAF 桌面应用，或使用 tar.gz �
 2. 双击打开 DMG 镜像，将 **CheeseWAF** 拖拽至 **Applications（应用程序）** 文件夹。
 3. 从启动台或应用程序文件夹中启动 CheeseWAF。
 
-{{% pageinfo color="info" %}}
-**Gatekeeper 安全验证说明**：只有在构建环境具备 Developer ID 身份和 Apple 公证凭据时，发行包才会完成签名与公证。打包脚本在缺少这些凭据时会明确回退为 ad-hoc 签名且不做公证。部署前请根据发布时提供的签名元数据核对确切文件。若使用 ad-hoc 开发包触发系统拦截，请对应用图标点按右键选择「打开」并在提示框中确认。
-{{% /pageinfo %}}
+> [!NOTE]
+> **Gatekeeper 安全验证说明**：只有在构建环境具备 Developer ID 身份和 Apple 公证凭据时，发行包才会完成签名与公证。打包脚本在缺少这些凭据时会明确回退为 ad-hoc 签名且不做公证。部署前请根据发布时提供的签名元数据核对确切文件。若使用 ad-hoc 开发包触发系统拦截，请对应用图标点按右键选择「打开」并在提示框中确认。
 
 程序启动后将拉起基于浏览器的本地控制器服务（监听回环地址 `http://127.0.0.1:17943/`），支持一键启动/停止主服务、查看运行状态及快速直达 Web 管理控制台。默认运行时数据目录为 `~/Library/Application Support/CheeseWAF`。
 

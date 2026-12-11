@@ -5,6 +5,7 @@
  */
 (function (global) {
   'use strict';
+  if (typeof window !== 'undefined' && window.OinkComparePane) return;
 
   var KEY = 'td-footer-collapsed';
 
@@ -26,10 +27,10 @@
     function apply(collapsed, persist) {
       target.hidden = collapsed;
       toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-      if (toggle.classList) toggle.classList.toggle('is-collapsed', collapsed);
+      if (toggle.classList) toggle.classList.toggle('td-is-collapsed', collapsed);
       var label = collapsed
-        ? toggle.dataset.labelExpand
-        : toggle.dataset.labelCollapse;
+        ? toggle.dataset.tdLabelExpand
+        : toggle.dataset.tdLabelCollapse;
       if (label) {
         toggle.setAttribute('aria-label', label);
         toggle.setAttribute('title', label);

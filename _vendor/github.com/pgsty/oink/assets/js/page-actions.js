@@ -1,6 +1,20 @@
-/** Bind the title split button and its menu to the shared action registry. */
+/** Bind every rendered `data-td-action` control -- the title split button and
+ *  its menu, the share bar's copy control -- to the shared action registry. */
 (function () {
   'use strict';
+  if (typeof window !== 'undefined' && window.OinkComparePane) return;
+  var surfaces = window.OinkSurfaceCoordinator;
+  if (surfaces) {
+    document.querySelectorAll('.td-share__qr-panel[popover]').forEach(function (panel) {
+      if (typeof panel.hidePopover !== 'function') return;
+      panel.addEventListener('beforetoggle', function (event) {
+        if (event.newState === 'open') surfaces.closeOthers('share-qr');
+      });
+      surfaces.register('share-qr', function () {
+        if (panel.matches(':popover-open')) panel.hidePopover();
+      });
+    });
+  }
   if (!window.OinkActions) return;
 
   function announce(root, text) {
@@ -10,16 +24,29 @@
     window.requestAnimationFrame(function () { status.textContent = text; });
   }
 
+  var copyTimers = typeof WeakMap === 'function' ? new WeakMap() : null;
+
   function showCopied(button, root) {
+    // Every copy control sits inside a context root that carries the confirmed
+    // wording, and a menu item may override it for link vs Markdown copies.
+    var copied =
+      (button && button.dataset && button.dataset.tdTCopied) ||
+      (root && root.dataset.tdTCopied) ||
+      '';
     var label = button.querySelector('[data-td-page-copy-label]');
-    button.classList.add('is-copied');
+    button.classList.add('td-is-copied');
     if (label && !label.dataset.original) label.dataset.original = label.textContent;
-    if (label) label.textContent = root.dataset.tCopied || label.textContent;
-    announce(root, root.dataset.tCopied || 'Copied');
-    window.setTimeout(function () {
-      button.classList.remove('is-copied');
+    if (label && copied) label.textContent = copied;
+    announce(root, copied || 'Copied');
+    if (copyTimers) {
+      var prev = copyTimers.get(button);
+      if (prev) window.clearTimeout(prev);
+    }
+    var timer = window.setTimeout(function () {
+      button.classList.remove('td-is-copied');
       if (label && label.dataset.original) label.textContent = label.dataset.original;
     }, 1400);
+    if (copyTimers) copyTimers.set(button, timer);
   }
 
   function syncUrl(control, id) {
@@ -27,8 +54,8 @@
     if (url) control.setAttribute('href', url);
   }
 
-  document.querySelectorAll('[data-oink-action]').forEach(function (control) {
-    var id = control.dataset.oinkAction;
+  document.querySelectorAll('[data-td-action]').forEach(function (control) {
+    var id = control.dataset.tdAction;
     var action = window.OinkActions.get(id);
     if (!action || !action.available) return;
     var root = control.closest('[data-td-page-context]');
@@ -40,7 +67,7 @@
       // is the RSS link and must keep its icon.
       var feedback =
         (root &&
-          root.querySelector('.td-page-actions__primary[data-oink-action="copy_markdown"]')) ||
+          root.querySelector('.td-page-actions__primary[data-td-action="copy_markdown"]')) ||
         control;
       ['pointerenter', 'focus'].forEach(function (eventName) {
         control.addEventListener(eventName, function () {
@@ -51,9 +78,38 @@
         window.OinkActions.run(id, { source: 'page' })
           .then(function () { showCopied(feedback, root); })
           .catch(function () {
-            announce(root, (root && root.dataset.tCopyError) || 'Copy failed');
+            announce(root, (root && root.dataset.tdTCopyError) || 'Copy failed');
           });
       });
+    } else if (id === 'copy_link' || id === 'copy_version_link') {
+      // The share bar's copy control and the title menu's pinned-version copy
+      // control. `data-td-url` names the link explicitly; without it the
+      // registry falls back to the descriptor's URL, so a control that omits
+      // the attribute still copies rather than throwing.
+      control.addEventListener('click', function () {
+        var url = control.dataset.tdUrl || '';
+        window.OinkActions.run(id, {
+          source: 'page',
+          value: url ? { url: url } : null,
+        })
+          .then(function () { showCopied(control, root); })
+          .catch(function () {
+            announce(
+              root,
+              (control.dataset && control.dataset.tdTCopyError) ||
+                (root && root.dataset.tdTCopyError) ||
+                'Copy failed',
+            );
+          });
+      });
+      // The address is selectable text until its copy action is bound.
+      if (control.classList.contains('td-share__qr-copy')) {
+        var address = control.parentElement.querySelector('.td-share__qr-url');
+        if (address) {
+          control.appendChild(address);
+          control.hidden = false;
+        }
+      }
     } else if (id === 'print') {
       control.addEventListener('click', function () {
         window.OinkActions.run(id, { source: 'page' });
@@ -64,7 +120,11 @@
       control.tagName === 'A'
     ) {
       syncUrl(control, id);
-      control.addEventListener('click', function () { syncUrl(control, id); });
+      ['pointerenter', 'focus', 'click'].forEach(function (eventName) {
+        control.addEventListener(eventName, function () {
+          syncUrl(control, id);
+        });
+      });
     }
   });
 
@@ -77,19 +137,19 @@
     if (!toggle || !menu) return;
 
     function isOpen() {
-      return root.classList.contains('is-open');
+      return root.classList.contains('td-is-open');
     }
 
     function open() {
       if (window.OinkSurfaceCoordinator) {
         window.OinkSurfaceCoordinator.closeOthers('page-actions');
       }
-      root.classList.add('is-open');
+      root.classList.add('td-is-open');
       toggle.setAttribute('aria-expanded', 'true');
     }
 
     function close(restoreFocus) {
-      root.classList.remove('is-open');
+      root.classList.remove('td-is-open');
       toggle.setAttribute('aria-expanded', 'false');
       if (restoreFocus) toggle.focus();
     }
@@ -112,6 +172,10 @@
 
     document.addEventListener('pointerdown', function (event) {
       if (isOpen() && !root.contains(event.target)) close(false);
+    });
+
+    root.addEventListener('focusout', function (event) {
+      if (isOpen() && !root.contains(event.relatedTarget)) close(false);
     });
 
     document.addEventListener('keydown', function (event) {

@@ -1,11 +1,8 @@
+{{- with partial "content/home-redirect.html" . -}}{{ . }}{{- else -}}
 {{- .Page.Store.Set "tdOutputFormat" "html" -}}
+{{- block "td-style-layout" . }}{{ end -}}
 <!doctype html>
-<html itemscope itemtype="http://schema.org/WebPage"
-    dir="{{ .Site.Language.Direction | default "ltr" }}"
-    lang="{{ partial "language-tag.html" . }}"
-    data-td-typography="{{ partial "typography-preset.html" .Site }}"
-    {{- $darkMode := partialCached "dark-mode-config.html" "dark-mode-global" -}}
-    {{- if $darkMode.enable }} data-theme-init{{ end }}>
+<html{{ partial "shell/document-attrs.html" (dict "page" .) }}>
   <head>
     {{ partial "head.html" . }}
   </head>
@@ -13,7 +10,9 @@
     {{ partial "skip-link.html" . }}
     {{ if partial "shell/navbar-enabled.html" . }}{{ partial "navbar.html" . }}{{ end }}
     <div class="container-fluid td-default td-outer">
-      <main id="td-main-content" role="main" class="td-main" tabindex="-1">
+      <main id="td-main-content" class="td-main" tabindex="-1">
+        {{ partial "language-suggest.html" . }}
+        {{ partial "version-banner.html" . }}
         {{ block "main" . }}{{ end }}
       </main>
       {{ partial "footer.html" . }}
@@ -21,3 +20,4 @@
     {{ partial "scripts.html" . }}
   </body>
 </html>
+{{ end -}}

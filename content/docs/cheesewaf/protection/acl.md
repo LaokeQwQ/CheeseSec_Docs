@@ -36,6 +36,5 @@ protection:
 | `action` | Action on match: `block`, `log`, or `challenge` |
 | `severity` | Threat severity recorded in security logs and audit events |
 
-{{% pageinfo color="info" %}}
-ACL evaluates enabled rules in declaration order, using case-normalized method checks, literal URI-prefix comparisons, and exact case-insensitive header-value comparisons. For complex regex-based pattern matching, use [Custom Regex Rules](../custom-rules/).
-{{% /pageinfo %}}
+> [!NOTE]
+> ACL evaluates enabled rules in declaration order, using case-normalized method checks, literal URI-prefix comparisons, and exact case-insensitive header-value comparisons. For complex regex-based pattern matching, use [Custom Regex Rules](../custom-rules/).

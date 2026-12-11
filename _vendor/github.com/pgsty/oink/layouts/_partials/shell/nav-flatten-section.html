@@ -6,14 +6,7 @@
   {{- $pages = $pages | append $section -}}
 {{- end -}}
 
-{{- $children := (union $section.Pages $section.Sections).ByWeight -}}
-{{- $children = where $children ".Params.toc_hide" "!=" true -}}
-{{- $truncate := $section.Site.Params.ui.sidebar_menu_truncate | default 128 -}}
-{{- $children = $children | first $truncate -}}
-{{- range $children -}}
-  {{- if and (eq $section $section.Site.Home) (eq .Params.toc_root true) -}}
-    {{- continue -}}
-  {{- end -}}
+{{- range partial "shell/nav-children.html" (dict "section" $section) -}}
   {{- $branch := partial "shell/nav-flatten-section.html" (dict
       "section" .
       "includeSelf" true

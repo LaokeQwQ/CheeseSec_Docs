@@ -1,5 +1,5 @@
 # CheeseSec product documentation site.
-# Theme: OINK v0.4.1. Production URL is the Cloudflare Pages custom domain.
+# Theme: OINK v1.9.0. Production URL is the Cloudflare Pages custom domain.
 
 title: CheeseSec Docs
 baseURL: https://docs.cheesesec.com/
@@ -109,8 +109,7 @@ params:
   comments:
     enable: false
   ui:
-    typography:
-      preset: technical
+    typography: technical
     showLightDarkModeMenu: true
     sidebar_menu_compact: true
     sidebar_menu_foldable: true
@@ -148,7 +147,7 @@ module:
     - path: github.com/pgsty/oink
   hugoVersion:
     extended: true
-    min: 0.160.1
+    min: 0.170.0
   mounts:
     - source: content
       target: content

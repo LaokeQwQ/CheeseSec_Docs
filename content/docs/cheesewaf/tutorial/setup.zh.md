@@ -82,6 +82,5 @@ URL fragment 中携带短期一次性 Token。浏览器读取后会清理地址�
 
 完成初始化向导后，访问管理地址将自动重定向至 Web 控制台登录页。后续可通过终端交互工具 `waf-cli` 或命令行 `cheesewaf user` 随时重置管理员密码。
 
-{{% pageinfo color="info" %}}
-初始化向导生成的配置中，`update.ota.server` 可能预填更新服务地址，但 OTA 默认保持禁用状态（`update.ota.enabled: false`），当前二进制也没有更新 Worker，不能通过 OTA 下载或安装规则、二进制。请保持该功能禁用；在全隔离内网环境中，也可以将地址置空。
-{{% /pageinfo %}}
+> [!NOTE]
+> 初始化向导生成的配置中，`update.ota.server` 可能预填更新服务地址，但 OTA 默认保持禁用状态（`update.ota.enabled: false`），当前二进制也没有更新 Worker，不能通过 OTA 下载或安装规则、二进制。请保持该功能禁用；在全隔离内网环境中，也可以将地址置空。

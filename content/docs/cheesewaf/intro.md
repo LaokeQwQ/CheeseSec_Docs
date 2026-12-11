@@ -31,9 +31,8 @@ The management plane provides administrative and observability capabilities thro
 - **RESTful Management API**: Powers automation scripts and third-party operational integrations under the `/api` namespace.
 - **Metrics & Observability**: Exports Prometheus metrics and provides health check probes.
 
-{{% pageinfo color="warning" %}}
-For security reasons, keep `server.admin_public` set to `false` unless TLS encryption is enabled and strict network-level access controls (such as IP whitelisting or private networks) are in place.
-{{% /pageinfo %}}
+> [!WARNING]
+> For security reasons, keep `server.admin_public` set to `false` unless TLS encryption is enabled and strict network-level access controls (such as IP whitelisting or private networks) are in place.
 
 ### Asynchronous ALAP Threat Review {#alap}
 

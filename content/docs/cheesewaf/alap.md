@@ -29,9 +29,8 @@ Security teams can audit and act upon threat findings via the console or REST AP
 
 When `sites[].waf.semantic_policy.auto_agree: true` is enabled, the system automatically translates high-confidence malicious assessments (`high` or `critical`) into a site-scoped custom payload rule. Auto-agreement itself does not create global IP denylists or client-fingerprint bans; those remain separate, explicit operator actions.
 
-{{% pageinfo color="warning" %}}
-**Fail-Closed Invariance**: Proposed rules that fail syntax validation, lack clear site associations, or fall below confidence thresholds **fail closed**. The engine never injects unverified rules into the active data plane.
-{{% /pageinfo %}}
+> [!WARNING]
+> **Fail-Closed Invariance**: Proposed rules that fail syntax validation, lack clear site associations, or fall below confidence thresholds **fail closed**. The engine never injects unverified rules into the active data plane.
 
 ## 4. AI Copilot Tool Approvals & Replay Protection {#assistant}
 

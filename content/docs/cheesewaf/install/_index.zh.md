@@ -7,12 +7,20 @@ description: 详细介绍 CheeseWAF 的部署方案及安装过程，包括 Linu
 
 CheeseWAF 支持以系统服务、容器编排或单二进制运行于各类主流操作系统。根据生产或测试环境的实际架构，选择对应的安装方式：
 
-{{< nav-cards cols="2" >}}
-{{< nav-card title="Linux" link="/zh/docs/cheesewaf/install/linux/" icon="fa-brands fa-linux" desc="可选择集中式应用根目录或标准 FHS 布局，并配置 systemd 与独立运行用户。" />}}
-{{< nav-card title="Docker" link="/zh/docs/cheesewaf/install/docker/" icon="fa-brands fa-docker" desc="使用 Docker Compose 部署，支持只读根文件系统与非 root 安全运行。" />}}
-{{< nav-card title="Windows" link="/zh/docs/cheesewaf/install/windows/" icon="fa-brands fa-windows" desc="支持单文件 CLI、便携 Zip 包及 NSIS 安装程序，附带本地控制器。" />}}
-{{< nav-card title="macOS" link="/zh/docs/cheesewaf/install/macos/" icon="fa-brands fa-apple" desc="提供 DMG 图形应用与 tar.gz 命令行分发包。" />}}
-{{< /nav-cards >}}
+{{< cards >}}
+{{< card title="Linux" link="/zh/docs/cheesewaf/install/linux/" icon="fa-brands fa-linux" >}}
+可选择集中式应用根目录或标准 FHS 布局，并配置 systemd 与独立运行用户。
+{{< /card >}}
+{{< card title="Docker" link="/zh/docs/cheesewaf/install/docker/" icon="fa-brands fa-docker" >}}
+使用 Docker Compose 部署，支持只读根文件系统与非 root 安全运行。
+{{< /card >}}
+{{< card title="Windows" link="/zh/docs/cheesewaf/install/windows/" icon="fa-brands fa-windows" >}}
+支持单文件 CLI、便携 Zip 包及 NSIS 安装程序，附带本地控制器。
+{{< /card >}}
+{{< card title="macOS" link="/zh/docs/cheesewaf/install/macos/" icon="fa-brands fa-apple" >}}
+提供 DMG 图形应用与 tar.gz 命令行分发包。
+{{< /card >}}
+{{< /cards >}}
 
 ## 发行包列表与发布策略 {#release-files}
 

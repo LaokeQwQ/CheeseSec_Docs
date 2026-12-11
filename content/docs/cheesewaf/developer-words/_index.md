@@ -7,6 +7,8 @@ description: Design motivations, engineering philosophy, and personal reflection
 
 Beyond standard technical specifications and operational references, this section provides an open space for the project author and core developer to share reflections, architectural motivations, and perspectives on the journey of building CheeseWAF.
 
-{{< nav-cards cols="1" >}}
-{{< nav-card title="Words from the Developer" link="words/" icon="fa-solid fa-pen-nib" desc="Personal reflections and engineering insights on building CheeseWAF, design trade-offs, and perspectives on self-hosted Web security." />}}
-{{< /nav-cards >}}
+{{< cards >}}
+{{< card title="Words from the Developer" link="words/" icon="fa-solid fa-pen-nib" >}}
+Personal reflections and engineering insights on building CheeseWAF, design trade-offs, and perspectives on self-hosted Web security.
+{{< /card >}}
+{{< /cards >}}

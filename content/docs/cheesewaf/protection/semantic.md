@@ -25,9 +25,8 @@ Individual specialized semantic engines can be toggled per site via `sites[].waf
 | `xxe` | **XML External Entity**: DOCTYPE entity declarations, SYSTEM/PUBLIC external resource references, and parameter entity attacks |
 | `webshell` | **Webshell & Malicious Scripts**: Combines PHP execution primitive analysis with **Shannon entropy measurement ($\ge$ 5.2)** to accurately flag high-entropy Base64 one-liners and obfuscated droppers while eliminating false positives on repeated strings, JWT tokens, and minified code |
 
-{{% pageinfo color="tip" %}}
-In production, keeping core engines enabled is recommended. If a service clearly lacks a specific stack (such as a static site without SQL backends), disabling that engine saves CPU cycles.
-{{% /pageinfo %}}
+> [!TIP]
+> In production, keeping core engines enabled is recommended. If a service clearly lacks a specific stack (such as a static site without SQL backends), disabling that engine saves CPU cycles.
 
 ## Latency Engineering & Pre-Filter Gating {#performance}
 

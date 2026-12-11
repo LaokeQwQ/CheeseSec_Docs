@@ -76,6 +76,5 @@ The asynchronous path runs completely decoupled from real-time reverse proxying:
 - **LLM Intent Extraction**: Background workers issue inference requests to extract threat semantics and confidence scores.
 - **Closed-Loop Rule Derivation**: Manual review decisions can promote a verified sample to the selected payload, URI, IP, or fingerprint rule. Site-level automated adoption is narrower: it writes a site-scoped custom payload rule only.
 
-{{% pageinfo color="info" %}}
-For detailed configuration options of individual detectors, see [Protection](../../protection/); for setting up AI models, see [ALAP Review](../../alap/).
-{{% /pageinfo %}}
+> [!NOTE]
+> For detailed configuration options of individual detectors, see [Protection](../../protection/); for setting up AI models, see [ALAP Review](../../alap/).

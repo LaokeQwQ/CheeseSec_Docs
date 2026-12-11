@@ -7,9 +7,8 @@ description: 独立 cheesewaf-control 进程的命令参数、启动检查、本
 
 代码仓库包含独立的 `cheesewaf-control` 控制面进程。它会打开控制面 PostgreSQL 适配器和 native-raft 运行时，再提供本地状态服务。它不处理 WAF 请求，不托管 Web 控制台，也不替代主 `cheesewaf serve` 进程。
 
-{{% pageinfo color="warning" %}}
-本文说明当前源码和运行时契约，不是高可用部署手册。主 `cheesewaf serve` 路径仍使用 `storage.profile: temporary` 和内置 SQLite；生产管理存储仍会以 `ErrProductionStorageUnavailable` 拒绝启动。独立进程不提供空集群初始化、远程 join 流程、插件安装、OTA 或 CWEDP 执行。
-{{% /pageinfo %}}
+> [!WARNING]
+> 本文说明当前源码和运行时契约，不是高可用部署手册。主 `cheesewaf serve` 路径仍使用 `storage.profile: temporary` 和内置 SQLite；生产管理存储仍会以 `ErrProductionStorageUnavailable` 拒绝启动。独立进程不提供空集群初始化、远程 join 流程、插件安装、OTA 或 CWEDP 执行。
 
 ## 命令边界 {#command}
 

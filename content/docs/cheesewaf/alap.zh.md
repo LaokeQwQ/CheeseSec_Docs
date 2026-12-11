@@ -29,9 +29,8 @@ ALAP（AI Large-Language-Model Auto Pilot）是 CheeseWAF 的智能旁路分析�
 
 当开启站点级 `sites[].waf.semantic_policy.auto_agree: true` 时，系统会将模型判定为高危（`high`）或严重（`critical`）的高置信度样本自动沉淀为该站点的自定义载荷规则。自动采纳本身不会创建全局 IP 黑名单或客户端软指纹封禁；这些仍需操作者单独明确执行。
 
-{{% pageinfo color="warning" %}}
-**安全闭环约束（Fail-Closed）**：任何未通过完整前置校验、未明确关联合法站点、或模型置信度未达到阈值的自动化规则建议，系统一律执行 **Fail-Closed** 安全丢弃，绝不在未经充分验证的情况下擅自向数据平面热注入未受控规则。
-{{% /pageinfo %}}
+> [!WARNING]
+> **安全闭环约束（Fail-Closed）**：任何未通过完整前置校验、未明确关联合法站点、或模型置信度未达到阈值的自动化规则建议，系统一律执行 **Fail-Closed** 安全丢弃，绝不在未经充分验证的情况下擅自向数据平面热注入未受控规则。
 
 ## 4. AI 运维助手与工具审批流防篡改 {#assistant}
 

@@ -7,6 +7,8 @@ description: Technical documentation and user guides for CheeseSec products.
 
 This section provides comprehensive technical documentation and operational references for CheeseSec products.
 
-{{< nav-cards cols="1" >}}
-{{< nav-card title="CheeseWAF" link="/docs/cheesewaf/" icon="fa-solid fa-shield-halved" desc="Self-hosted Web Application Firewall covering system deployment, configuration management, security policies, and daily operations." />}}
-{{< /nav-cards >}}
+{{< cards >}}
+{{< card title="CheeseWAF" link="/docs/cheesewaf/" icon="fa-solid fa-shield-halved" >}}
+Self-hosted Web Application Firewall covering system deployment, configuration management, security policies, and daily operations.
+{{< /card >}}
+{{< /cards >}}

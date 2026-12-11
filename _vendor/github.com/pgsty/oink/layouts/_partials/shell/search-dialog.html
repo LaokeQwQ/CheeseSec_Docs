@@ -1,44 +1,34 @@
 {{- if partial "shell/search-enabled.html" . -}}
-{{- $indexURL := partialCached "offline-search-index.html" . .Site.Language.Lang -}}
-<div id="td-shell-search" class="td-shell-search" hidden
-     data-index-src="{{ $indexURL }}"
-     data-max-results="{{ .Site.Params.offlineSearchMaxResults | default 10 }}"
-     data-t-empty="{{ T "ui_search_empty" }}"
-     data-t-loading="{{ T "ui_search_loading" }}"
-     data-t-results="{{ T "ui_search_results" }}"
-     data-t-actions="{{ T "ui_palette_actions" }}"
-     data-t-page-actions="{{ T "ui_palette_page_actions" }}"
-     data-t-preferences="{{ T "ui_palette_preferences" }}"
-     data-t-commands="{{ T "ui_palette_commands" }}"
-     data-t-quick-links="{{ T "ui_palette_quick_links" }}"
-     data-t-no-commands="{{ T "ui_palette_no_commands" }}"
-     data-t-choice="{{ T "ui_palette_choose" }}"
-     data-t-action-failed="{{ T "ui_palette_action_failed" }}"
-     data-t-index-unavailable="{{ T "ui_palette_index_unavailable" }}"
-     data-t-pages="{{ T "ui_palette_pages" }}">
-  <div class="td-shell-search__backdrop" data-td-shell-search-close></div>
-  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="{{ T "ui_search" }}">
-    <div class="td-shell-search__head">
-      {{ partialCached "shell/icon.html" "search" "search" }}
-      <input type="search" class="td-shell-search__input" placeholder="{{ T "ui_search" }}"
-             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
-             aria-controls="td-shell-search-results" aria-expanded="false"
-             aria-label="{{ T "ui_search" }}" enterkeyhint="go">
-      <button type="button" class="td-shell-search__esc" data-td-shell-search-close
-        aria-label="{{ T "ui_search_close" }}">
-        <kbd>esc</kbd>
-      </button>
-    </div>
-    <div id="td-shell-search-results" class="td-shell-search__list" role="listbox"
-      aria-label="{{ T "ui_search" }}"></div>
-    <div class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"
-      data-td-shell-search-status></div>
-    <div class="td-shell-search__foot" aria-hidden="true">
-      <span><kbd>↑</kbd><kbd>↓</kbd> {{ T "ui_search_nav" }}</span>
-      <span><kbd>↵</kbd> {{ T "ui_search_open" }}</span>
-      <span><kbd>esc</kbd> {{ T "ui_search_close" }}</span>
-    </div>
-  </div>
-</div>
+  {{- $cfg := partialCached "search/config.html" . .Site -}}
+  {{- /* Only the uncached layout → scripts → dialog path schedules a Defer.
+       Direct, cached and already-deferred callers can compose this partial. */ -}}
+  {{- $defer := and $cfg.defer (try (and (eq templates.Current.Level 2) (not templates.Current.Key)
+        (not templates.Current.Parent.Key) (eq templates.Current.Parent.Name "_partials/scripts.html"))).Value (eq .Site.Home site.Home) -}}
+  {{- $entries := $cfg.cache.Get "entries" -}}
+  {{- if and $defer $entries (not ($entries.Get (print "done:" .Path))) (.Store.Get "tdSearchRenderedHTML") (in (slice "page" "section") .Kind) -}}
+    {{- $selection := partialCached "search/index-pages.html" .Site .Site -}}
+    {{- with $selection.formats.Get .Path -}}
+      {{- $opts := partialCached "search/index-options.html" $.Site $.Site -}}
+      {{- $entries.Set $.Path (partial "search/page-entry.html" (dict "page" $ "opts" $opts "html" . "content" $.Content)) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- /* One worker assembles while Site.Current still identifies this site.
+       Other workers can finish their pages without waiting on the index lock. */ -}}
+  {{- $resources := false -}}
+  {{- if or (not $defer) (eq $cfg.owner .Path) -}}
+    {{- $resources = partialCached "search/index-resources.html" . .Site.BaseURL .Site.Language.Lang .Site.Version.Name .Site.Role.Name -}}
+    {{- $cfg.cache.Set "resources" $resources -}}
+    {{- $cfg.cache.Delete "entries" -}}
+  {{- end -}}
+  {{- if $defer -}}
+    {{- $section := "" -}}
+    {{- with .FirstSection }}{{ $section = .Path }}{{ end -}}
+    {{- $key := slice .Site.BaseURL .Site.Language.Lang .Site.Version.Name .Site.Role.Name $section | jsonify -}}
+    {{- $data := dict "page" . "shared" $cfg.cache -}}
+    {{- with (templates.Defer (dict "key" $key "data" $data)) -}}
+      {{- partial "shell/search-dialog-content.html" (dict "page" .page "search" (.shared.Get "resources")) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- partial "shell/search-dialog-content.html" (dict "page" . "search" $resources) -}}
+  {{- end -}}
 {{- end -}}
