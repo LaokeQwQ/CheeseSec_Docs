@@ -7,8 +7,8 @@
 
 ## 技术栈与依赖
 
-- **静态站点生成器**：[Hugo Extended](https://gohugo.io/) 0.160.1 或更高版本（推荐使用 **0.165.0** 构建）。
-- **文档主题**：[OINK](https://github.com/pgsty/oink) `v0.4.1`（已固化于 `_vendor/` 目录，无需额外拉取）。
+- **静态站点生成器**：[Hugo](https://gohugo.io/) 0.170.0 或更高版本（推荐使用 **0.172.0** 构建）。
+- **文档主题**：[OINK](https://github.com/pgsty/oink) `v1.9.0`（已固化于 `_vendor/` 目录，无需额外拉取）。
 - **轻量化设计**：文档构建无需依赖 Node.js、npm 或 PostCSS 环境。
 
 Dependabot 每周检查根目录 Go 模块和 GitHub Actions 依赖，并将更新目标设为
@@ -43,8 +43,8 @@ hugo --gc --minify
 | **构建命令** | `hugo --gc --minify` | 生产静态编译命令 |
 | **构建输出目录** | `public` | 产物目录 |
 | **根目录** | `/` | 仓库根路径 |
-| **`HUGO_VERSION`** | `0.165.0` | 环境变量（Production 与 Preview 环境均需设置） |
-| **`GO_VERSION`** | `1.26.6` 或更高版本 | 仓库 `go.mod` 当前声明的最低 Go 版本 |
+| **`HUGO_VERSION`** | `0.172.0` | 环境变量（Production 与 Preview 环境均需设置，`0.170.0` 满足 OINK 最低要求） |
+| **`GO_VERSION`** | `1.27.4` 或更高版本 | 仓库 `go.mod` 当前声明的最低 Go 版本 |
 | **`SKIP_DEPENDENCY_INSTALL`** | `1` | 跳过默认依赖安装 |
 
 ### 预览环境构建说明

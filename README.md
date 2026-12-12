@@ -9,8 +9,8 @@ Production URL: `https://docs.cheesesec.com/`
 
 ## Stack
 
-- [Hugo Extended](https://gohugo.io/) 0.160.1 or newer. This tree was built with **0.165.0**.
-- Theme: [OINK](https://github.com/pgsty/oink) `v0.4.1` (vendored in `_vendor/`)
+- [Hugo](https://gohugo.io/) 0.170.0 or newer. This tree was built with **0.172.0**.
+- Theme: [OINK](https://github.com/pgsty/oink) `v1.9.0` (vendored in `_vendor/`)
 - No Node.js, npm, or PostCSS in this repository
 
 Dependabot checks the root Go module and GitHub Actions dependencies weekly and
@@ -45,8 +45,8 @@ Connect GitHub repo `LaokeQwQ/CheeseSec_Docs`. Suggested project name: `cheesese
 | Build command | `hugo --gc --minify` |
 | Build output directory | `public` |
 | Root directory | `/` (repository root) |
-| `HUGO_VERSION` | `0.165.0` (set on Production **and** Preview; 0.164.0 also meets OINK’s floor) |
-| `GO_VERSION` | `1.26.6` or newer (matches `go.mod`) |
+| `HUGO_VERSION` | `0.172.0` (set on Production **and** Preview; `0.170.0` meets OINK’s floor) |
+| `GO_VERSION` | `1.27.4` or newer (matches `go.mod`) |
 | `SKIP_DEPENDENCY_INSTALL` | `1` |
 
 `baseURL` in `hugo.yaml` is `https://docs.cheesesec.com/`.
