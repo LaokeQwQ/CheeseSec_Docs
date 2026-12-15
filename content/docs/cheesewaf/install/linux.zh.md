@@ -71,9 +71,9 @@ https://PUBLIC_IP:9443/setup#setup_token=ONE_TIME_TOKEN
 sudo -u cheesewaf cheesewaf setup token reset
 ```
 
-重置后必须使用命令输出的新地址；旧地址不可恢复。
+重置后必须使用命令输出的新地址；旧地址不可恢复（`cheesewaf setup token rotate` 仍作为兼容别名保留）。
 
-对已有配置再次运行安装器会执行升级：现有监听地址、TLS、站点、策略和安全入口会保留。请使用同一安装根目录，或再次设置相同的 `CHEESEWAF_*_DIR` 覆盖项，确保升级的是预期实例。
+对已有配置再次运行安装器会执行升级：现有监听地址、TLS、站点、策略和安全入口会保留。请使用同一安装根目录，或再次设置相同的 `CHEESEWAF_*_DIR` 覆盖项，确保升级的是预期实例。若现有配置已将管理监听暴露到非回环地址，每次运行安装器升级都必须显式传入 `CHEESEWAF_ADMIN_PUBLIC=1`（例如 `sudo env CHEESEWAF_ADMIN_PUBLIC=1 ./install-linux.sh`），否则脚本会在停服前退出。其他常用的安装器环境变量还包括 `CHEESEWAF_ADMIN_LISTEN`、`CHEESEWAF_SECURITY_ENTRY`、`CHEESEWAF_VERIFY_SIGNATURE`（默认 `auto`，设为 `0` 可跳过 cosign 验签）与 `CHEESEWAF_NO_START=1`。
 
 ## 3. 安装后检查 {#verify}
 

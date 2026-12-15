@@ -99,4 +99,4 @@ cheesewaf temporary-online probe \
 
 ## Offline Analytics Boundary (DuckDB) {#duckdb}
 
-The DuckDB extension operates as an asynchronous, host-provided `one-shot-job` rather than a persistent service on the request path. The job reads redacted Parquet audit snapshots to produce structured `analysis-record/v1` outputs, ensuring offline analytical queries run in an isolated sandbox without affecting real-time WAF throughput or forwarding latency.
+The DuckDB extension defines a planned asynchronous, host-provided `one-shot-job` contract rather than a persistent service on the request path. When wired, the job reads redacted Parquet audit snapshots to produce structured `analysis-record/v1` outputs in an isolated sandbox without affecting real-time WAF throughput or forwarding latency. CheeseWAF does not currently ship DuckDB or wire the DuckDB job launcher and Parquet audit exporter in default releases.

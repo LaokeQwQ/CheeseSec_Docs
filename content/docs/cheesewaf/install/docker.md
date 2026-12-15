@@ -7,6 +7,8 @@ description: Deploy CheeseWAF with Docker Compose supporting read-only root file
 
 This guide covers deploying CheeseWAF on containerized infrastructure. The repository provides a hardened Dockerfile and Compose example; the example builds the image locally. Do not treat `cheesewaf:dev` as a vendor-signed or registry-published image unless you have separately verified the image provenance. The runtime is configured to run as an unprivileged user (UID `10001`) with a read-only root filesystem.
 
+Container resources depend on both host capacity and container limits. When logical CPU cores are at most 2 or memory is at most 2 GB, the setup wizard recommends `low` (and falls back to `low` on probe failure or timeout). The Compose example binds the management port only to the Docker host loopback `127.0.0.1:9443`. `storage.profile: production` currently fails closed at startup rather than falling back to SQLite.
+
 ## Compose Configuration {#compose-file}
 
 Reference `deploy/docker/docker-compose.yml`:

@@ -3,6 +3,7 @@ package docs_test
 import (
 	"io/fs"
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -134,5 +135,161 @@ func TestBilingualContentParity(t *testing.T) {
 		if _, ok := enFiles[base]; !ok {
 			t.Errorf("missing English counterpart for content/%s.zh.md", base)
 		}
+	}
+}
+
+func contentRoute(rel string, isZH bool) string {
+	slash := filepath.ToSlash(rel)
+	var base string
+	if isZH {
+		base = strings.TrimSuffix(slash, ".zh.md")
+	} else {
+		base = strings.TrimSuffix(slash, ".md")
+	}
+	if base == "_index" {
+		return "/"
+	}
+	if strings.HasSuffix(base, "/_index") {
+		return "/" + strings.TrimSuffix(base, "/_index") + "/"
+	}
+	return "/" + base + "/"
+}
+
+func TestInternalLinksAndCardTargets(t *testing.T) {
+	enRoutes := map[string]struct{}{}
+	zhRoutes := map[string]struct{}{}
+	var files []string
+
+	err := filepath.WalkDir("content", func(p string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if d.IsDir() || !strings.HasSuffix(p, ".md") {
+			return nil
+		}
+		files = append(files, p)
+		rel, err := filepath.Rel("content", p)
+		if err != nil {
+			return err
+		}
+		if strings.HasSuffix(rel, ".zh.md") {
+			zhRoutes[contentRoute(rel, true)] = struct{}{}
+		} else {
+			enRoutes[contentRoute(rel, false)] = struct{}{}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("walk content: %v", err)
+	}
+
+	cardLinkRe := regexp.MustCompile(`\{\{<\s*card\b[^>]*\blink="([^"]+)"`)
+	cardIconRe := regexp.MustCompile(`\{\{<\s*card\b[^>]*\bicon="([^"]+)"`)
+	oinkIconClassRe := regexp.MustCompile(`^fa-(solid|regular|brands) fa-[a-z0-9-]+$`)
+	mdLinkRe := regexp.MustCompile(`\[[^\]]*\]\(([^)\s]+)\)`)
+
+	for _, filePath := range files {
+		text := readFileText(t, filePath)
+		rel, _ := filepath.Rel("content", filePath)
+		isZH := strings.HasSuffix(filePath, ".zh.md")
+		curRoute := contentRoute(rel, isZH)
+
+		for _, m := range cardLinkRe.FindAllStringSubmatch(text, -1) {
+			target := strings.SplitN(m[1], "#", 2)[0]
+			if isZH {
+				if !strings.HasPrefix(target, "/zh/") {
+					t.Errorf("%s: zh card link %q must be /zh/ rooted", filePath, m[1])
+					continue
+				}
+				if _, ok := zhRoutes[strings.TrimPrefix(target, "/zh")]; !ok {
+					t.Errorf("%s: broken zh card link %q", filePath, m[1])
+				}
+			} else {
+				if !strings.HasPrefix(target, "/") || strings.HasPrefix(target, "/zh/") {
+					t.Errorf("%s: en card link %q must be rooted without /zh/", filePath, m[1])
+					continue
+				}
+				if _, ok := enRoutes[target]; !ok {
+					t.Errorf("%s: broken en card link %q", filePath, m[1])
+				}
+			}
+		}
+
+		for _, m := range cardIconRe.FindAllStringSubmatch(text, -1) {
+			if !oinkIconClassRe.MatchString(m[1]) {
+				t.Errorf("%s: card icon %q does not match OINK v1.9.0 Font Awesome pair format", filePath, m[1])
+			}
+		}
+
+		for _, m := range mdLinkRe.FindAllStringSubmatch(text, -1) {
+			raw := m[1]
+			if strings.HasPrefix(raw, "http://") || strings.HasPrefix(raw, "https://") || strings.HasPrefix(raw, "mailto:") {
+				continue
+			}
+			target := strings.SplitN(raw, "#", 2)[0]
+			if target == "" {
+				continue
+			}
+			var resolved string
+			if strings.HasPrefix(target, "/") {
+				resolved = target
+			} else {
+				baseDir := curRoute
+				if isZH {
+					baseDir = "/zh" + curRoute
+				}
+				resolved = path.Clean(path.Join(baseDir, target))
+				if !strings.HasSuffix(resolved, "/") {
+					resolved += "/"
+				}
+			}
+			if isZH {
+				if !strings.HasPrefix(resolved, "/zh/") {
+					t.Errorf("%s: zh internal link %q resolved outside /zh/ (%q)", filePath, raw, resolved)
+					continue
+				}
+				if _, ok := zhRoutes[strings.TrimPrefix(resolved, "/zh")]; !ok {
+					t.Errorf("%s: broken zh internal link %q (resolved %q)", filePath, raw, resolved)
+				}
+			} else {
+				if _, ok := enRoutes[resolved]; !ok {
+					t.Errorf("%s: broken en internal link %q (resolved %q)", filePath, raw, resolved)
+				}
+			}
+		}
+	}
+}
+
+func TestDocsFollowAgentsConstraints(t *testing.T) {
+	hugoYAML := readFileText(t, "hugo.yaml")
+	logoPath := mustMatchGroup(t, hugoYAML, `(?m)^\s+logo:\s*(\S+)\s*$`, "params.logo in hugo.yaml")
+	if _, err := os.Stat(filepath.Join("assets", filepath.FromSlash(logoPath))); err != nil {
+		t.Errorf("params.logo %q missing under assets/: %v", logoPath, err)
+	}
+
+	err := filepath.WalkDir("content", func(p string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if d.IsDir() || !strings.HasSuffix(p, ".md") {
+			return nil
+		}
+		text := readFileText(t, p)
+		lower := strings.ToLower(text)
+		for _, forbidden := range []string{
+			"password_hash",
+			"two_fa_secret",
+			"?setup_token=",
+			"code-inspector",
+			"codex-acp",
+		} {
+			if strings.Contains(lower, forbidden) {
+				t.Errorf("%s contains forbidden token %q", p, forbidden)
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("walk content: %v", err)
 	}
 }

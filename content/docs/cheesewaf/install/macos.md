@@ -7,6 +7,8 @@ description: Install CheeseWAF on macOS via graphical DMG package or lightweight
 
 CheeseWAF supports two primary deployment mechanisms on macOS:
 
+The setup wizard recommends a profile based on host resources: when logical CPU cores are at most 2 or memory is at most 2 GB, it selects `low` (and falls back to `low` on probe failure or timeout). The management plane defaults to `127.0.0.1:9443`.
+
 ## 1. DMG Graphical Installer {#dmg}
 
 Ideal for local testing, development, and desktop workstations:

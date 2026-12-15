@@ -22,6 +22,8 @@ CheeseWAF utilizes a unified single-binary (BusyBox pattern) architecture. The e
 
 The language resolution hierarchy is: CLI `--lang` flag > Environment variable `CHEESEWAF_LANG` > Saved setting in data directory > Host operating system locale.
 
+Common runtime environment overrides include `CHEESEWAF_CONFIG` (configuration file path), `CHEESEWAF_DATA_DIR` (runtime data directory), `CHEESEWAF_WEB_DIR` (Web console static assets directory), `CHEESEWAF_LANG` (`en` or `zh-CN`), `CHEESEWAF_SETUP_TOKEN` (controlled first-install bootstrap token only; keep out of repositories and command arguments), and `CHEESEWAF_CLUSTER_CONTROLLER` (fallback interconnect URL for `cluster monitor-node`). During pending first-install setup, reset the one-time token via `cheesewaf setup token reset` (`rotate` remains a compatibility alias).
+
 ## Identity and Password Rules {#identity-rules}
 
 CheeseWAF applies one username rule to the setup wizard, Web Console, REST API, CLI, storage layer, human JWT claims, and CAPTCHA receipts. A username must be 3–32 ASCII characters, start with an ASCII letter, end with an ASCII letter or digit, and contain only ASCII letters, digits, `.`, `_`, and `-`. Non-ASCII characters, Unicode whitespace, control characters (`Cc`), and format/invisible characters (`Cf`) are rejected. The server preserves the exact input and never trims or lowercases usernames, so `admin` and ` admin ` are different strings and the latter is invalid.

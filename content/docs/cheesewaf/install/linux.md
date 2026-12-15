@@ -65,15 +65,15 @@ After setup completes, open `https://PUBLIC_IP:9443/SECURITY_ENTRY`. The securit
 
 The management plane uses HTTPS and binds publicly by default for this installation path. The installer writes the detected public host to `admin.env`; set `CHEESEWAF_ADMIN_PUBLIC_HOST` when the host has no directly assigned public address (for example, behind NAT or a reverse proxy). Restrict security groups, firewalls, and any reverse proxy to trusted administration networks before exposing port `9443` to the Internet. A locally generated certificate may cause a browser warning on first access; replace it with a trusted certificate for production use.
 
-After setup completes, the bootstrap token is invalid. If the URL is lost before an administrator is created, reset it on the host:
+After setup completes, the bootstrap token is invalid. If the URL is lost before an administrator is created, inspect the mode `0600` runtime file on the host or reset the token:
 
 ```bash
 sudo -u cheesewaf cheesewaf setup token reset
 ```
 
-Use the new URL printed by the command. The old URL cannot be recovered.
+Use the new URL printed by the command. The old URL cannot be recovered (`cheesewaf setup token rotate` remains as a compatibility alias).
 
-Running the installer again against an existing configuration performs an upgrade. It keeps the existing listener, TLS settings, sites, policies, and security-entry path; choose the same install root or set the same `CHEESEWAF_*_DIR` overrides so the intended service is upgraded.
+Running the installer again against an existing configuration performs an upgrade. It keeps the existing listener, TLS settings, sites, policies, and security-entry path; choose the same install root or set the same `CHEESEWAF_*_DIR` overrides so the intended service is upgraded. When an existing configuration binds the management listener to a non-loopback address, every upgrade run must explicitly pass `CHEESEWAF_ADMIN_PUBLIC=1` (for example, `sudo env CHEESEWAF_ADMIN_PUBLIC=1 ./install-linux.sh`), or the installer exits before stopping the service. Additional installer overrides include `CHEESEWAF_ADMIN_LISTEN`, `CHEESEWAF_SECURITY_ENTRY`, `CHEESEWAF_VERIFY_SIGNATURE` (`auto` by default; `0` skips cosign verification), and `CHEESEWAF_NO_START=1`.
 
 ## 3. Verify the installation {#verify}
 

@@ -43,3 +43,5 @@ Pre-compiled production binaries can be downloaded directly from GitHub Releases
 | `cheesewaf-arm64-windows-*-setup.exe` | Windows ARM64 NSIS graphical installer |
 
 Following installation, proceed to [Quick Start](../tutorial/) to complete system initialization and onboard your first reverse proxy site.
+
+Small hosts should use the lightweight profile: when logical CPU cores are at most 2 or available memory is at most 2 GB, the setup wizard recommends `low` (and falls back to `low` on probe timeout, cancellation, or error). The configuration template's management default remains `127.0.0.1:9443`; the official Linux one-line installer explicitly enables public HTTPS onboarding and requires keeping the one-time token and security entry private. `storage.profile: production` fails closed at startup until full production wiring is complete rather than silently falling back to SQLite.

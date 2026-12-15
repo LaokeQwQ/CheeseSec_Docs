@@ -99,4 +99,4 @@ cheesewaf temporary-online probe \
 
 ## 扩展分析边界（DuckDB） {#duckdb}
 
-DuckDB 作为可选的日志分析扩展，采用异步一次性任务（One-shot Job）模式运行，而非请求拦截热路径上的常驻进程。该作业仅以只读方式处理脱敏后的 Parquet 审计快照，并生成标准结构化分析记录（`analysis-record/v1`），确保分析工作不影响 WAF 核心转发性能与系统稳定性。
+DuckDB 作为规划中的可选日志分析扩展契约，采用宿主提供的异步一次性任务（`one-shot-job`）模式运行，而非请求拦截热路径上的常驻进程。接入后，该作业仅以只读方式处理脱敏后的 Parquet 审计快照，并在隔离沙箱中生成标准结构化分析记录（`analysis-record/v1`），确保分析工作不影响 WAF 核心转发性能与系统稳定性。当前 CheeseWAF 默认发行版尚未内置 DuckDB，也未接入该作业启动器与 Parquet 审计导出器。

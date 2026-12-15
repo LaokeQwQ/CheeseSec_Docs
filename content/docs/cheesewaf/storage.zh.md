@@ -53,7 +53,7 @@ CheeseWAF 内置了自动事务迁移器。当前支持的 SQLite Schema 版本�
 
 Redis 配置为后续集成预留。当前运行时不会用 Redis 保存 Bot 挑战、会话、租约或重放状态。单独启用 `storage.redis` 不会改变当前管理主存储。
 
-当前挑战功能使用内存安全状态后端。高可用集群与集中式数据持久化可外接 PostgreSQL 与 native-raft。
+当前挑战实现使用已配置的非 Redis 后端。native-raft 与 PostgreSQL 管理真相库属于规划中的商业化架构，当前尚未作为可运行的管理存储路径启用。
 
 ## 3. 外部日志外发与存储 Sink {#sinks}
 
