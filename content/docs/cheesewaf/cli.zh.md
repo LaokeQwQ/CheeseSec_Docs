@@ -22,6 +22,8 @@ CheeseWAF 采用单一二进制（BusyBox 模式）设计，通过调用文件�
 
 界面多语言匹配优先级为：命令行 `--lang` 参数 > 环境变量 `CHEESEWAF_LANG` > 数据目录已保存配置 > 操作系统系统区域设置。
 
+常用运行时环境变量覆盖项包括 `CHEESEWAF_CONFIG`（配置文件路径）、`CHEESEWAF_DATA_DIR`（运行时数据目录）、`CHEESEWAF_WEB_DIR`（Web 控制台静态资源目录）、`CHEESEWAF_LANG`（`en` 或 `zh-CN`）、`CHEESEWAF_SETUP_TOKEN`（仅用于受控首次安装引导，严禁写入仓库或命令行参数）以及 `CHEESEWAF_CLUSTER_CONTROLLER`（`cluster monitor-node` 的回退互联地址）。在首次初始化完成前，可执行 `cheesewaf setup token reset` 立即轮换一次性 Token（`rotate` 仍作为兼容别名保留）。
+
 ## 用户名和密码规则 {#identity-rules}
 
 初始化向导、Web 控制台、REST API、CLI、存储层、人类用户 JWT claims 和登录 CAPTCHA receipt 使用同一套用户名规则。用户名长度为 3–32 个 ASCII 字符，必须以 ASCII 字母开头、以 ASCII 字母或数字结尾，只能包含 ASCII 字母、数字、`.`、`_` 和 `-`。非 ASCII 字符、Unicode 空白字符、控制字符（`Cc`）和格式/不可见字符（`Cf`）都会被拒绝。服务端保留原始输入，不会自动去除空格，也不会自动转小写，因此 `admin` 和 ` admin ` 是两个不同的字符串，后者无效。

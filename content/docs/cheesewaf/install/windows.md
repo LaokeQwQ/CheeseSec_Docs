@@ -7,6 +7,8 @@ description: "Three Windows deployment modes: Single-file CLI, Portable Zip arch
 
 CheeseWAF offers three distribution options for Windows, each utilizing the identical core engine and protection capabilities:
 
+The setup wizard recommends a profile based on host resources: when logical CPU cores are at most 2 or memory is at most 2 GB, it selects `low` (and falls back to `low` on probe failure or timeout). The management plane defaults to `127.0.0.1:9443`, while the local desktop helper listens on `127.0.0.1:17943`.
+
 ## 1. Single-File CLI & Native Windows Service {#cli}
 
 Designed for rapid testing, automated scripts, or native Windows Service hosting:

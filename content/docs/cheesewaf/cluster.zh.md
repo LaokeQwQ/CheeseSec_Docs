@@ -40,7 +40,7 @@ cluster:
 
 ## 2. 集群 CLI 命令行运维工具链 {#cli-tools}
 
-CheeseWAF 提供用于集群初始化、令牌/证书操作和心跳检查的 CLI 入口：
+CheeseWAF 提供用于本地集群初始化、令牌/证书操作和心跳检查的 CLI 入口。这些命令暴露当前兼容契约，并不会让尚未接线的共享集群后端直接进入生产可用状态：
 
 ### 1. 主控节点初始化与令牌签发
 
@@ -57,7 +57,7 @@ export CHEESEWAF_TOKEN_ID='token-id-to-revoke'
 cheesewaf cluster token revoke "$CHEESEWAF_TOKEN_ID"
 ```
 
-`cluster init` 初始化节点集群身份与通信配置。接入远程节点前，应将两个地址都改成可路由值（例如使用 `--force --advertise-addr 10.0.0.1:9444 --listen 0.0.0.0:9444` 重新执行），并配置统一的集群发现与协调后端。
+`cluster init` 只写入配置；集群模式启动时服务才会初始化其集群身份。接入远程节点前，应将两个地址都改成可路由值（例如使用 `--force --advertise-addr 10.0.0.1:9444 --listen 0.0.0.0:9444` 重新执行），并配置上文所述的显式 etcd 契约。请确保所有集群节点间的网络路由、防火墙与集群发现后端可达。
 
 ### 2. 工作节点加入与证书轮换
 

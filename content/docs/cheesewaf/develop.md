@@ -49,3 +49,6 @@ go run ./cmd/cheesewaf-corpus --mode analyzer
 ```
 
 `cheesewaf-corpus` runs built-in attack samples and false-positive corpora against the AST semantic analyzer, ensuring high detection rates without regression.
+
+> [!NOTE]
+> `cheesewaf-corpus` is a development-stage evaluation tool for measuring AST analyzer detection and false-positive rates; use it for local testing only and never run it as a production daemon.
